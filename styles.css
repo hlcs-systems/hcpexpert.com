@@ -1,0 +1,398 @@
+/* HCP Expert — public site. Plain CSS, system fonts, no build step. */
+
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --text: #11161d;
+  --muted: #5a6577;
+  --brand: #5e8bf7; /* logo and accents only */
+  --primary: #2f62d9; /* interactive: 5.5:1 with white text */
+  --primary-text: #ffffff;
+  --link: #2f62d9;
+  --border: #d5dbe6;
+  --focus: #11161d;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --surface: #161b23;
+    --text: #e7ecf3;
+    --muted: #9aa6b8;
+    --primary: #5e8bf7;
+    --primary-text: #0d1117;
+    --link: #8fb0ff;
+    --border: #2b3340;
+    --focus: #e7ecf3;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 1.2rem + 3vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+.container {
+  width: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  padding: 0.6rem 1rem;
+  background: var(--primary);
+  color: var(--primary-text);
+  border-radius: 0.4rem;
+  z-index: 100;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Header */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 2.6rem;
+  width: auto;
+}
+
+.logo-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .logo-light {
+    display: none;
+  }
+
+  .logo-dark {
+    display: inline;
+  }
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  align-items: center;
+}
+
+.site-nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.35rem 0;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+  line-height: 1.3;
+}
+
+.button-primary {
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+.button-primary:hover {
+  filter: brightness(0.92);
+  text-decoration: none;
+}
+
+.button-outline {
+  border-color: var(--primary);
+  color: var(--link);
+  background: transparent;
+}
+
+.button-outline:hover {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  text-decoration: none;
+}
+
+.site-nav .button {
+  padding: 0.45rem 1rem;
+}
+
+/* Sections */
+.section {
+  padding-block: clamp(2.5rem, 2rem + 3vw, 5rem);
+}
+
+.section + .section {
+  border-top: 1px solid var(--border);
+}
+
+.section-intro {
+  max-width: 44rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* Hero */
+.hero {
+  padding-block: clamp(3rem, 2rem + 5vw, 6.5rem);
+}
+
+.hero .lede {
+  max-width: 46rem;
+  font-size: clamp(1.1rem, 1rem + 0.6vw, 1.35rem);
+  color: var(--muted);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.hero-note {
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Cards */
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.35rem;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.card .cite {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Plain lists */
+.checklist {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.checklist li {
+  margin-bottom: 0.6rem;
+}
+
+.checklist li::marker {
+  color: var(--brand);
+}
+
+.two-col {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 52rem) {
+  .two-col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Accent rule under headings */
+.rule::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 0.25rem;
+  background: var(--brand);
+  border-radius: 999px;
+  margin-top: 0.75rem;
+}
+
+/* Contact */
+.contact-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  max-width: 44rem;
+}
+
+.contact-box .email {
+  font-size: 1.15rem;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 2rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+/* 404 */
+.notfound {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 30rem) {
+  .logo img {
+    height: 2.2rem;
+  }
+
+  .site-nav ul {
+    gap: 0.25rem 0.9rem;
+  }
+}
