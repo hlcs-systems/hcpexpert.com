@@ -2,5 +2,100 @@
 
 Public site of **HCP Expert**, a product of HLCS Systems LLC.
 
-Static HTML and CSS, no build step, no JavaScript, no trackers, no external fonts.
+Static HTML and CSS, no build step, no JavaScript, no trackers, no cookies, no external fonts.
 Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
+
+## Rules of the site
+
+- No tracker, no third-party script, no external font or image.
+- No claim the product does not support: "designed to support HIPAA obligations", never
+  "certified" or "compliant".
+- No customer, testimonial or number that is not real. No price.
+- Illustrations use fictitious data ("Sample worker", "Sample Clinic") and say so in the caption.
+- In English, "noise" or "sound pressure level".
+- Contrast AA. Contact: contact@hcpexpert.com.
+
+## Files
+
+| File                        | What it is                                                                 |
+| --------------------------- | -------------------------------------------------------------------------- |
+| `index.html`                | The one page. Illustrations are inline SVG, styled by `styles.css`         |
+| `styles.css`                | The only stylesheet. Light and dark by `prefers-color-scheme`              |
+| `404.html`                  | Not-found page (`noindex`)                                                 |
+| `brand/og-image.svg`        | Source of the social image                                                 |
+| `brand/og-image.png`        | Social image, 1200 x 630, rendered from the SVG                            |
+| `robots.txt`, `sitemap.xml` | One URL. Update `lastmod` when the page changes                            |
+| `docs/`                     | Notes for the owner (Portuguese). The workflow leaves them out of the site |
+
+This repository is public: what is in `docs/` is not served by the site, but it can be read on
+GitHub.
+
+## What changed on 2026-09-27
+
+- **Sticky header**, opaque, with a shadow. Where the browser supports scroll-driven animation
+  the shadow appears only after the first scroll; elsewhere it is always on. Anchors use
+  `scroll-margin-top`, so a title never stops behind the header.
+- **Narrow screens** (below 768 px): logo and "Request a demo" on the first row, the four links
+  on a second row. No script and no collapsible menu: a `<details>` menu stays open over the page
+  after a link is followed, and closing it needs JavaScript.
+- **Five illustrations** drawn for the site, inline SVG with `role="img"`, `<title>` and `<desc>`:
+  audiogram with baseline, annual test and the STS mark; what follows a test; the due list; the
+  exposure timeline; the report with the verification code. They take their colors from the CSS
+  tokens, so they follow the theme.
+- **Page rhythm**: hero with illustration, four feature rows with the illustration alternating
+  sides, "Also in the record", who it is for, security, contact band.
+- **SEO**: specific `<title>` and description, one `h1`, canonical, Open Graph and Twitter Card
+  with `brand/og-image.png`, JSON-LD (`Organization`, `WebSite`, `SoftwareApplication`),
+  `lastmod` in the sitemap. The header action became "Request a demo"; "Sign in" moved to the
+  footer.
+
+### JSON-LD
+
+The `<script type="application/ld+json">` block is data: the browser does not execute it. It has
+no `offers` and no `aggregateRating` on purpose (no price, no invented rating). Google requires
+both for the _software app rich result_, so the page is not eligible for that result; the markup
+still describes the product and the organization.
+
+## Contrast (WCAG 2.x ratio)
+
+Text needs 4.5:1; graphic marks need 3:1. Measured with the WCAG formula.
+
+| Pair                                                  | Light | Dark  |
+| ----------------------------------------------------- | ----- | ----- |
+| `--text` on `--surface`                               | 18.16 | 14.56 |
+| `--muted` on `--surface`                              | 5.89  | 7.01  |
+| `--muted` on `--bg`                                   | 5.45  | 7.68  |
+| `--muted` on `--section-tint`                         | 4.89  | 7.00  |
+| `--muted` on `--tint`                                 | 5.12  | 6.15  |
+| `--text` on `--tint`                                  | 15.77 | 12.76 |
+| `--text` on timeline segment (primary 26% on surface) | 12.47 | 9.79  |
+| `--link` on `--tint` (the "+10" labels)               | 4.71  | 7.08  |
+| `--ok` on `--surface`                                 | 6.13  | 9.28  |
+| `--warn` on `--surface`                               | 6.39  | 9.30  |
+| `--danger` on `--surface`                             | 6.54  | 7.57  |
+| `--band-text` on `--band` (contact band, STS flag)    | 14.19 | 12.91 |
+| `--band-muted` on `--band`                            | 9.75  | 8.95  |
+| `--band` on `--band-text` (button in the band)        | 14.19 | 12.91 |
+| Button text on `--primary`                            | 5.43  | 5.87  |
+| Mark: `--primary` on `--surface` (lines, dots)        | 5.43  | 5.36  |
+| Mark: check on `--ok`                                 | 6.13  | 9.28  |
+
+Grid lines and separators use `--border` and are decoration: no information depends on them.
+
+## How to check before publishing
+
+```bash
+python3 -m http.server 4173          # serve this folder
+npx --yes html-validate index.html 404.html
+```
+
+To render the social image again after editing `brand/og-image.svg`, open
+`http://localhost:4173/brand/og-image.svg` in a 1200 x 630 viewport and save a screenshot as
+`brand/og-image.png` (done with Playwright's Chromium on 2026-09-27). The text of the image is
+drawn with the system font of the machine that renders it.
+
+## After the DNS points here
+
+- Add the site to Google Search Console and Bing Webmaster Tools (verification by DNS TXT, which
+  adds no script to the page) and submit `sitemap.xml`.
+- Check the social image with the preview tools of LinkedIn and Facebook.

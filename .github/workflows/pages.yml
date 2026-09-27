@@ -23,6 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Notes for the owner and the README are not pages of the site.
+      - run: rm -rf docs README.md
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

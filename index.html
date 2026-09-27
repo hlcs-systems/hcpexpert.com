@@ -3,33 +3,109 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>HCP Expert — OSHA Hearing Conservation Program software</title>
+    <title>HCP Expert: OSHA hearing conservation program software</title>
     <meta
       name="description"
-      content="HCP Expert runs your OSHA hearing conservation program (29 CFR 1910.95) from one record: audiometric testing, baselines, standard threshold shift, notifications and the OSHA 300 decision, with the citation next to every rule. A product of HLCS Systems LLC."
+      content="Software for OSHA hearing conservation programs under 29 CFR 1910.95: audiometric testing, baselines, STS, due lists and OSHA 300 recordkeeping in one record."
    >
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#161b23" media="(prefers-color-scheme: dark)">
     <link rel="canonical" href="https://hcpexpert.com/">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/styles.css">
+
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="HCP Expert">
-    <meta property="og:title" content="HCP Expert — OSHA Hearing Conservation Program software">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="HCP Expert: OSHA hearing conservation program software">
     <meta
       property="og:description"
-      content="Run your OSHA hearing conservation program from one record: audiometric testing, standard threshold shift, baselines, notifications and the OSHA 300 decision — with the citation next to every rule."
+      content="Audiometric testing, baselines, standard threshold shift, exposure groups, due lists, employee notification and the OSHA 300 decision, kept in one record with the rule next to every result."
    >
     <meta property="og:url" content="https://hcpexpert.com/">
+    <meta property="og:image" content="https://hcpexpert.com/brand/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta
+      property="og:image:alt"
+      content="HCP Expert, software for OSHA hearing conservation programs, next to a sample audiogram that compares a baseline with an annual test."
+   >
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HCP Expert: OSHA hearing conservation program software">
+    <meta
+      name="twitter:description"
+      content="Audiometric testing, baselines, standard threshold shift, exposure groups, due lists, employee notification and the OSHA 300 decision, kept in one record."
+   >
+    <meta name="twitter:image" content="https://hcpexpert.com/brand/og-image.png">
+    <meta
+      name="twitter:image:alt"
+      content="HCP Expert, software for OSHA hearing conservation programs, next to a sample audiogram that compares a baseline with an annual test."
+   >
+
+    <!-- Structured data. This is data, not executable script: the browser never runs it. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://hcpexpert.com/#organization",
+            "name": "HLCS Systems LLC",
+            "url": "https://hcpexpert.com/",
+            "logo": "https://hcpexpert.com/apple-touch-icon.png",
+            "email": "contact@hcpexpert.com",
+            "brand": { "@type": "Brand", "name": "HCP Expert" },
+            "areaServed": { "@type": "Country", "name": "United States" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://hcpexpert.com/#website",
+            "url": "https://hcpexpert.com/",
+            "name": "HCP Expert",
+            "inLanguage": "en-US",
+            "publisher": { "@id": "https://hcpexpert.com/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://hcpexpert.com/#software",
+            "name": "HCP Expert",
+            "url": "https://hcpexpert.com/",
+            "image": "https://hcpexpert.com/brand/og-image.png",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "Occupational health software",
+            "operatingSystem": "Web browser",
+            "inLanguage": ["en-US", "es", "pt-BR"],
+            "description": "Software for OSHA hearing conservation programs under 29 CFR 1910.95: audiometric testing, baselines, standard threshold shift, exposure groups, due lists, employee notification and the OSHA 300 recordability decision under 29 CFR 1904.10.",
+            "featureList": [
+              "Audiometric test capture with audiometer, calibration and test room on record",
+              "Baseline and revised baseline audiograms per ear",
+              "Standard threshold shift with optional age correction from Appendix F",
+              "Due lists for baseline, annual and retest audiograms",
+              "Written STS notification and OSHA 300 recordability decision",
+              "Similar exposure groups with representative noise measurements",
+              "Hearing protector issue, training and exam records with due dates",
+              "Immutable test reports with SHA-256 hash and QR verification"
+            ],
+            "audience": {
+              "@type": "BusinessAudience",
+              "audienceType": "Occupational health clinics, mobile audiometric testing providers, employers and industrial hygienists"
+            },
+            "publisher": { "@id": "https://hcpexpert.com/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="container">
+      <div class="container header-row">
         <a class="logo" href="/" aria-label="HCP Expert home">
           <img
             class="logo-light"
@@ -50,222 +126,568 @@
           <ul>
             <li><a href="#what-it-does">What it does</a></li>
             <li><a href="#who-it-is-for">Who it is for</a></li>
-            <li><a href="#compliance">Compliance &amp; security</a></li>
+            <li><a href="#security">Security</a></li>
             <li><a href="#contact">Contact</a></li>
-            <li><a class="button button-primary" href="https://app.hcpexpert.com">Sign in</a></li>
           </ul>
         </nav>
+        <a class="button button-primary header-cta" href="#contact">Request a demo</a>
       </div>
     </header>
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="container">
-          <p class="eyebrow">Hearing conservation programs · 29 CFR 1910.95</p>
-          <h1 id="hero-title">
-            Run your OSHA hearing conservation program from one record.
-          </h1>
-          <p class="lede">
-            Audiometric testing, baselines, standard threshold shift, employee notifications and
-            the OSHA 300 recordability decision — kept together in one record, with the text of the
-            rule next to every result.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#contact">Request a demo</a>
-            <a class="button button-outline" href="#what-it-does">See what it does</a>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">Hearing conservation program software that shows its work.</h1>
+            <p class="lede">
+              HCP Expert keeps the whole OSHA hearing conservation program in one record:
+              audiometric testing, baselines, standard threshold shift, employee notification and
+              the OSHA 300 decision. Every result sits next to the sentence of 29 CFR 1910.95 that
+              it answers.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#contact">Request a demo</a>
+              <a class="button button-outline" href="#what-it-does">See what it does</a>
+            </div>
+            <p class="hero-note">
+              Built for the United States. The rules are read from the official eCFR text of 29 CFR
+              1910.95 and 29 CFR 1904.10.
+            </p>
           </div>
-          <p class="hero-note">
-            Built for the United States: 29 CFR 1910.95 and 29 CFR 1904.10, read from the official
-            eCFR text.
-          </p>
+
+          <figure class="hero-figure">
+            <svg
+              class="illo"
+              viewBox="0 0 480 420"
+              width="480"
+              height="420"
+              role="img"
+              aria-labelledby="illo-audiogram-title illo-audiogram-desc"
+            >
+              <title id="illo-audiogram-title">Sample audiogram with a standard threshold shift</title>
+              <desc id="illo-audiogram-desc">
+                Left ear of a fictitious worker. The 2026 annual test is compared with the 2023
+                baseline from 500 to 8000 hertz. At 2000, 3000 and 4000 hertz the thresholds are
+                10, 15 and 15 decibels worse, an average shift of 13.3 decibels, which is marked
+                as a standard threshold shift.
+              </desc>
+              <rect class="i-card" x="0.5" y="0.5" width="479" height="419" rx="14" />
+              <text class="i-text i-strong" x="24" y="34" font-size="16">Sample worker, left ear</text>
+              <g font-size="13">
+                <line class="i-baseline" x1="24" y1="56" x2="54" y2="56" />
+                <text class="i-muted" x="62" y="60.5">Baseline, 2023</text>
+                <line class="i-current" x1="176" y1="56" x2="206" y2="56" />
+                <text class="i-muted" x="214" y="60.5">Annual test, 2026</text>
+              </g>
+
+              <rect class="i-tint" x="179" y="96" width="162" height="240" rx="4" />
+              <g class="i-grid">
+                <path d="M64 96H456M64 120H456M64 144H456M64 168H456M64 192H456M64 216H456M64 240H456M64 264H456M64 288H456M64 312H456M64 336H456" />
+                <path d="M84 96V336M142.7 96V336M201.3 96V336M260 96V336M318.7 96V336M377.3 96V336M436 96V336" />
+              </g>
+              <g class="i-muted" font-size="12" text-anchor="middle">
+                <text x="84" y="86">500</text>
+                <text x="142.7" y="86">1000</text>
+                <text x="201.3" y="86">2000</text>
+                <text x="260" y="86">3000</text>
+                <text x="318.7" y="86">4000</text>
+                <text x="377.3" y="86">6000</text>
+                <text x="436" y="86">8000</text>
+              </g>
+              <g class="i-muted" font-size="12" text-anchor="end">
+                <text x="54" y="124">0</text>
+                <text x="54" y="172">20</text>
+                <text x="54" y="220">40</text>
+                <text x="54" y="268">60</text>
+                <text x="54" y="316">80</text>
+              </g>
+              <text class="i-muted" font-size="12" x="24" y="362">Hz across, dB HL down</text>
+
+              <polyline
+                class="i-baseline"
+                points="84,132 142.7,132 201.3,144 260,156 318.7,168 377.3,168 436,156"
+              />
+              <path
+                class="i-baseline-mark"
+                d="M79 127l10 10m-10 0l10-10M137.7 127l10 10m-10 0l10-10M196.3 139l10 10m-10 0l10-10M255 151l10 10m-10 0l10-10M313.7 163l10 10m-10 0l10-10M372.3 163l10 10m-10 0l10-10M431 151l10 10m-10 0l10-10"
+              />
+              <polyline
+                class="i-current"
+                points="84,132 142.7,144 201.3,168 260,192 318.7,204 377.3,192 436,168"
+              />
+              <path
+                class="i-current-mark"
+                d="M78 126l12 12m-12 0l12-12M136.7 138l12 12m-12 0l12-12M195.3 162l12 12m-12 0l12-12M254 186l12 12m-12 0l12-12M312.7 198l12 12m-12 0l12-12M371.3 186l12 12m-12 0l12-12M430 162l12 12m-12 0l12-12"
+              />
+
+              <g font-size="12" text-anchor="middle">
+                <text class="i-primary i-strong" x="201.3" y="196">+10</text>
+                <text class="i-primary i-strong" x="260" y="220">+15</text>
+                <text class="i-primary i-strong" x="318.7" y="232">+15</text>
+              </g>
+
+              <rect class="i-flag" x="24" y="376" width="432" height="30" rx="8" />
+              <text class="i-flag-text i-strong" x="38" y="396" font-size="13.5">
+                STS: average shift of 13.3 dB at 2, 3 and 4 kHz
+              </text>
+            </svg>
+            <figcaption>Illustration with fictitious data. 29 CFR 1910.95(g)(10).</figcaption>
+          </figure>
         </div>
       </section>
 
       <section id="what-it-does" class="section" aria-labelledby="what-title">
         <div class="container">
-          <h2 id="what-title" class="rule">What it does</h2>
+          <h2 id="what-title">What it does</h2>
           <p class="section-intro">
-            Every step of the audiometric testing program, from the test booth to the OSHA 300 log,
-            recorded once and evaluated against the standard.
+            The audiometric testing program from the test room to the OSHA 300 log, recorded once
+            and evaluated against the standard.
           </p>
-          <ul class="grid">
-            <li class="card">
-              <h3>Audiometric test capture</h3>
+
+          <article class="feature">
+            <div class="feature-copy">
+              <h3>From the audiogram to the OSHA 300 decision</h3>
               <p>
-                Record each test with the audiometer, its calibration status and the test room on
-                file, so the conditions of the test are part of the record from day one.
+                Each test is recorded with the audiometer, its calibration and the test room. The
+                result compares it with the baseline of each ear, and what the standard requires
+                next becomes an item with a date.
               </p>
-              <span class="cite">1910.95(h); Appendices C, D and E</span>
-            </li>
-            <li class="card">
-              <h3>Baselines, by ear</h3>
+              <ul class="points">
+                <li>
+                  Standard threshold shift per ear, with the optional age correction generated from
+                  the Appendix F tables. <span class="cite">1910.95(g)(10); Appendix F</span>
+                </li>
+                <li>
+                  Baseline and revised baseline kept per ear; the professional decides each
+                  revision. <span class="cite">1910.95(g)(9)</span>
+                </li>
+                <li>
+                  Written notification to the employee and the recordability decision, each with
+                  the rule quoted. <span class="cite">1910.95(g)(8); 1904.10</span>
+                </li>
+              </ul>
+            </div>
+            <figure class="feature-figure">
+              <svg
+                class="illo"
+                viewBox="0 0 480 300"
+                width="480"
+                height="300"
+                role="img"
+                aria-labelledby="illo-flow-title illo-flow-desc"
+              >
+                <title id="illo-flow-title">What follows a test with a standard threshold shift</title>
+                <desc id="illo-flow-desc">
+                  Four steps in order for a fictitious test: test recorded on September 3; standard
+                  threshold shift evaluated per ear; employee notified in writing, due within 21
+                  days; OSHA 300 recordability decided under 1904.10.
+                </desc>
+                <rect class="i-card" x="0.5" y="0.5" width="479" height="299" rx="14" />
+                <path class="i-rail" d="M46 50V250" />
+                <g>
+                  <circle class="i-dot-done" cx="46" cy="50" r="11" />
+                  <path class="i-check" d="M40.5 50.5l4 4 7-8" />
+                  <text class="i-text i-strong" x="74" y="47" font-size="15">Test recorded</text>
+                  <text class="i-muted" x="74" y="66" font-size="13">
+                    Sep 3, with audiometer, calibration and room
+                  </text>
+                </g>
+                <g>
+                  <circle class="i-dot-done" cx="46" cy="117" r="11" />
+                  <path class="i-check" d="M40.5 117.5l4 4 7-8" />
+                  <text class="i-text i-strong" x="74" y="114" font-size="15">STS evaluated, per ear</text>
+                  <text class="i-muted" x="74" y="133" font-size="13">
+                    Left ear: shift of 13.3 dB against baseline
+                  </text>
+                </g>
+                <g>
+                  <circle class="i-dot-open" cx="46" cy="184" r="10" />
+                  <text class="i-text i-strong" x="74" y="181" font-size="15">Notify the employee in writing</text>
+                  <text class="i-warn i-strong" x="74" y="200" font-size="13">Due within 21 days</text>
+                </g>
+                <g>
+                  <circle class="i-dot-open" cx="46" cy="250" r="10" />
+                  <text class="i-text i-strong" x="74" y="247" font-size="15">Decide the OSHA 300 entry</text>
+                  <text class="i-muted" x="74" y="266" font-size="13">
+                    Recordability under 29 CFR 1904.10
+                  </text>
+                </g>
+              </svg>
+              <figcaption>Illustration with fictitious data.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature feature-flip">
+            <div class="feature-copy">
+              <h3>Who is due, and what is overdue</h3>
               <p>
-                Baseline and revised baseline audiograms are kept per ear, with each revision
-                decided by the professional and preserved in the record.
+                A due list for the program and a queue for the day. An overdue item raises an alert
+                that stays until someone resolves it, not until someone sees it.
               </p>
-              <span class="cite">1910.95(g)(5), (g)(9)</span>
-            </li>
-            <li class="card">
-              <h3>STS and age-corrected STS</h3>
+              <ul class="points">
+                <li>
+                  Baseline, annual and retest audiograms, with the date each one is due.
+                  <span class="cite">1910.95(g)(5), (g)(6), (g)(7)</span>
+                </li>
+                <li>
+                  Hearing protector replacement, training and exams required by the exposure group,
+                  with the due date derived from the interval your program declares.
+                </li>
+                <li>Add workers to the queue of a day one by one or in a batch.</li>
+              </ul>
+            </div>
+            <figure class="feature-figure">
+              <svg
+                class="illo"
+                viewBox="0 0 480 300"
+                width="480"
+                height="300"
+                role="img"
+                aria-labelledby="illo-due-title illo-due-desc"
+              >
+                <title id="illo-due-title">Sample due list</title>
+                <desc id="illo-due-desc">
+                  Four items for fictitious workers of Sample Manufacturing: an annual audiogram
+                  overdue since September 12; a hearing protector replacement due in 9 days; a
+                  baseline audiogram due on November 3; and annual training up to date.
+                </desc>
+                <rect class="i-card" x="0.5" y="0.5" width="479" height="299" rx="14" />
+                <text class="i-text i-strong" x="24" y="36" font-size="16">Due, Sample Manufacturing</text>
+                <path class="i-sep" d="M24 54H456M24 114H456M24 174H456M24 234H456" />
+
+                <g>
+                  <rect class="i-bar-danger" x="24" y="66" width="4" height="36" rx="2" />
+                  <text class="i-text i-strong" x="40" y="80" font-size="14.5">Annual audiogram</text>
+                  <text class="i-muted" x="40" y="99" font-size="13">Sample worker A</text>
+                  <text class="i-danger i-strong" x="456" y="90" font-size="13.5" text-anchor="end">
+                    Overdue since Sep 12
+                  </text>
+                </g>
+                <g>
+                  <rect class="i-bar-warn" x="24" y="126" width="4" height="36" rx="2" />
+                  <text class="i-text i-strong" x="40" y="140" font-size="14.5">Hearing protector replacement</text>
+                  <text class="i-muted" x="40" y="159" font-size="13">Sample worker B</text>
+                  <text class="i-warn i-strong" x="456" y="150" font-size="13.5" text-anchor="end">
+                    Due in 9 days
+                  </text>
+                </g>
+                <g>
+                  <rect class="i-bar-muted" x="24" y="186" width="4" height="36" rx="2" />
+                  <text class="i-text i-strong" x="40" y="200" font-size="14.5">Baseline audiogram</text>
+                  <text class="i-muted" x="40" y="219" font-size="13">Sample worker C</text>
+                  <text class="i-muted i-strong" x="456" y="210" font-size="13.5" text-anchor="end">
+                    Due Nov 3
+                  </text>
+                </g>
+                <g>
+                  <rect class="i-bar-ok" x="24" y="246" width="4" height="36" rx="2" />
+                  <text class="i-text i-strong" x="40" y="260" font-size="14.5">Annual training</text>
+                  <text class="i-muted" x="40" y="279" font-size="13">Sample worker D</text>
+                  <text class="i-ok i-strong" x="456" y="270" font-size="13.5" text-anchor="end">
+                    Up to date
+                  </text>
+                </g>
+              </svg>
+              <figcaption>Illustration with fictitious data.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature">
+            <div class="feature-copy">
+              <h3>Exposure, from the group to the worker</h3>
               <p>
-                Standard threshold shift computed per ear, with the optional age correction applied
-                from the tables in Appendix F, never re-typed by hand.
+                Similar exposure groups carry the representative noise measurement and the action
+                level as recorded data. Each worker's exposure timeline is read from the positions
+                held, so enrollment follows exposure.
               </p>
-              <span class="cite">1910.95(g)(10); Appendix F</span>
-            </li>
-            <li class="card">
-              <h3>Retest window and due lists</h3>
+              <ul class="points">
+                <li>
+                  The measurement in force for each group, with the source document attached.
+                  <span class="cite">1910.95(c)(1), (d)</span>
+                </li>
+                <li>
+                  What the group requires: hearing protectors from your own catalog, training and
+                  exams.
+                </li>
+                <li>
+                  One timeline per worker and employer: position, group, measurement and the
+                  protectors issued.
+                </li>
+              </ul>
+            </div>
+            <figure class="feature-figure">
+              <svg
+                class="illo"
+                viewBox="0 0 480 340"
+                width="480"
+                height="340"
+                role="img"
+                aria-labelledby="illo-timeline-title illo-timeline-desc"
+              >
+                <title id="illo-timeline-title">Sample exposure timeline of a worker</title>
+                <desc id="illo-timeline-desc">
+                  Timeline from 2022 to 2026 for a fictitious worker. Press operator in the
+                  Stamping exposure group, measured at 91 dBA, until 2024; then line lead in the
+                  Assembly group, measured at 86 dBA. Earmuffs were issued in 2022, 2023, 2024 and
+                  2025. Audiograms were recorded as a baseline in 2022 and then every year.
+                </desc>
+                <rect class="i-card" x="0.5" y="0.5" width="479" height="339" rx="14" />
+                <text class="i-text i-strong" x="24" y="36" font-size="16">Sample worker, exposure timeline</text>
+
+                <text class="i-muted" x="24" y="68" font-size="12.5">Position</text>
+                <rect class="i-seg-a" x="24" y="76" width="212" height="30" rx="6" />
+                <rect class="i-seg-b" x="240" y="76" width="216" height="30" rx="6" />
+                <text class="i-text" x="36" y="96" font-size="13.5">Press operator</text>
+                <text class="i-text" x="252" y="96" font-size="13.5">Line lead</text>
+
+                <text class="i-muted" x="24" y="130" font-size="12.5">Exposure group and measurement in force</text>
+                <rect class="i-seg-a" x="24" y="138" width="212" height="30" rx="6" />
+                <rect class="i-seg-b" x="240" y="138" width="216" height="30" rx="6" />
+                <text class="i-text" x="36" y="158" font-size="13.5">Stamping, TWA 91 dBA</text>
+                <text class="i-text" x="252" y="158" font-size="13.5">Assembly, TWA 86 dBA</text>
+
+                <text class="i-muted" x="24" y="196" font-size="12.5">Hearing protector issued</text>
+                <path class="i-rail" d="M24 216H456" />
+                <path
+                  class="i-diamond"
+                  d="M50 208l8 8-8 8-8-8zM158 208l8 8-8 8-8-8zM266 208l8 8-8 8-8-8zM374 208l8 8-8 8-8-8z"
+                />
+
+                <text class="i-muted" x="24" y="252" font-size="12.5">Audiograms</text>
+                <path class="i-rail" d="M24 272H456" />
+                <circle class="i-dot-open" cx="60" cy="272" r="7" />
+                <g class="i-dot-done">
+                  <circle cx="168" cy="272" r="7" />
+                  <circle cx="276" cy="272" r="7" />
+                  <circle cx="384" cy="272" r="7" />
+                </g>
+                <text class="i-muted" x="60" y="296" font-size="11.5" text-anchor="middle">Baseline</text>
+
+                <g class="i-muted" font-size="12" text-anchor="middle">
+                  <text x="24" y="322" text-anchor="start">2022</text>
+                  <text x="132" y="322">2023</text>
+                  <text x="240" y="322">2024</text>
+                  <text x="348" y="322">2025</text>
+                  <text x="456" y="322" text-anchor="end">2026</text>
+                </g>
+              </svg>
+              <figcaption>Illustration with fictitious data.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature feature-flip">
+            <div class="feature-copy">
+              <h3>A report anyone can verify</h3>
               <p>
-                Who is due for a baseline or annual test, who is inside the retest window, and
-                today's queue, so no worker falls through.
+                Each test report is stored as an immutable document with a SHA-256 hash. The QR
+                code on the page opens a public check that confirms the document without showing
+                the test or the name of the worker.
               </p>
-              <span class="cite">1910.95(g)(5), (g)(6), (g)(7)</span>
-            </li>
-            <li class="card">
-              <h3>Notification letter and OSHA 300 decision</h3>
+              <ul class="points">
+                <li>The check says whether a newer version exists, so an old paper is not mistaken for the current one.</li>
+                <li>Correcting a report creates a new version with the reason. The earlier one is kept.</li>
+                <li>The signature is applied to the hash of the document the professional opened.</li>
+              </ul>
+            </div>
+            <figure class="feature-figure">
+              <svg
+                class="illo"
+                viewBox="0 0 480 340"
+                width="480"
+                height="340"
+                role="img"
+                aria-labelledby="illo-report-title illo-report-desc"
+              >
+                <title id="illo-report-title">Sample test report with a verification code</title>
+                <desc id="illo-report-desc">
+                  A one-page audiometric test report of a fictitious clinic with a QR code in the
+                  header, two small audiograms, a signature line and the SHA-256 fingerprint in the
+                  footer. Next to it, the public check reads: document confirmed, version 1,
+                  current.
+                </desc>
+                <rect class="i-card" x="0.5" y="0.5" width="479" height="339" rx="14" />
+
+                <rect class="i-paper" x="24" y="24" width="204" height="292" rx="6" />
+                <rect class="i-seg-b" x="38" y="40" width="30" height="30" rx="6" />
+                <text class="i-text i-strong" x="76" y="53" font-size="12">Sample Clinic</text>
+                <text class="i-muted" x="76" y="67" font-size="10">Test report</text>
+                <g class="i-qr">
+                  <path d="M180 38h34v34h-34zM185 43v24h24v-24z" fill-rule="evenodd" />
+                  <path d="M190 48h5v5h-5zM199 48h5v5h-5zM194.5 52.500h5v5h-5zM190 57h5v5h-5zM199 57h5v5h-5z" />
+                </g>
+                <path class="i-sep" d="M38 86H214" />
+                <g class="i-skeleton">
+                  <rect x="38" y="98" width="110" height="7" rx="3.5" />
+                  <rect x="38" y="112" width="160" height="7" rx="3.5" />
+                  <rect x="38" y="126" width="84" height="7" rx="3.5" />
+                </g>
+                <rect class="i-mini" x="38" y="148" width="84" height="78" rx="4" />
+                <rect class="i-mini" x="130" y="148" width="84" height="78" rx="4" />
+                <polyline class="i-mini-right" points="46,166 58,166 70,170 82,178 94,184 112,178" />
+                <polyline class="i-mini-left" points="138,166 150,168 162,176 174,190 186,198 204,188" />
+                <g class="i-skeleton">
+                  <rect x="38" y="242" width="176" height="7" rx="3.5" />
+                  <rect x="38" y="256" width="130" height="7" rx="3.5" />
+                </g>
+                <path class="i-sep" d="M38 284H130" />
+                <text class="i-muted" x="38" y="302" font-size="10.5">SHA-256 9f2c…e41a</text>
+
+                <path class="i-link" d="M216 55C250 55 236 120 262 120" />
+                <rect class="i-tint-card" x="256" y="84" width="200" height="172" rx="10" />
+                <circle class="i-ok-fill" cx="284" cy="116" r="12" />
+                <path class="i-check" d="M278 116.500l4.5 4.5 7.5-9" />
+                <text class="i-text i-strong" x="306" y="121.5" font-size="15">Confirmed</text>
+                <text class="i-muted" x="274" y="156" font-size="13">Audiometric test report</text>
+                <text class="i-muted" x="274" y="178" font-size="13">Issued by Sample Clinic</text>
+                <text class="i-text i-strong" x="274" y="204" font-size="13">Version 1, current</text>
+                <text class="i-muted" x="274" y="234" font-size="12">No test data is shown</text>
+              </svg>
+              <figcaption>Illustration with fictitious data. The code in the drawing is not a working QR code.</figcaption>
+            </figure>
+          </article>
+
+          <h3 class="also-title">Also in the record</h3>
+          <dl class="also">
+            <div>
+              <dt>Audiometers, calibration and test rooms</dt>
+              <dd>
+                The state of the calibration is evaluated on the date of the test, and the room
+                is checked against Table D-1.
+                <span class="cite">1910.95(h); Appendices C, D and E</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Employer structure</dt>
+              <dd>
+                Units, departments and positions per employer. Renames are dated, so a report
+                shows the name in use on the day of the test.
+              </dd>
+            </div>
+            <div>
+              <dt>Clinics with several units</dt>
+              <dd>
+                Records are readable across the company, added from any unit, and changed only by
+                the unit that created them.
+              </dd>
+            </div>
+            <div>
+              <dt>English, Spanish and Portuguese</dt>
+              <dd>Three languages in the interface, with the same record underneath.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="who-it-is-for" class="section section-tint" aria-labelledby="who-title">
+        <div class="container">
+          <h2 id="who-title">Who it is for</h2>
+          <ul class="audience">
+            <li>
+              <h3>Occupational health clinics</h3>
               <p>
-                The written STS notification to the employee and the recordability decision under
-                1904.10, each with the rule quoted where the decision is made.
+                You test for many employer clients. Each client has its own program, structure and
+                exposure groups, kept apart from the others.
               </p>
-              <span class="cite">1910.95(g)(8); 1904.10</span>
             </li>
-            <li class="card">
-              <h3>Immutable, verifiable test reports</h3>
+            <li>
+              <h3>Mobile audiometric testing providers</h3>
               <p>
-                Each report is stored as an immutable artifact with a SHA-256 hash, and carries a QR
-                code that verifies the document is the one that was issued.
+                You test on site. The audiometer, its calibration and the test room go with every
+                record, and the queue of the day tells you who is next.
               </p>
             </li>
-            <li class="card">
-              <h3>Similar exposure groups</h3>
+            <li>
+              <h3>Employers with an in-house program</h3>
               <p>
-                Similar exposure groups (SEGs) with the representative dosimetry sample and the
-                action level as recorded data, so enrollment follows exposure.
+                You need the due list, the notification to the employee and the OSHA 300 decision
+                in one place, with the dates.
               </p>
-              <span class="cite">1910.95(c)(1)</span>
             </li>
-            <li class="card">
-              <h3>Employer structure</h3>
+            <li>
+              <h3>Industrial hygienists</h3>
               <p>
-                Units, departments and positions per employer, with renames dated so a report shows
-                the name that was in use on the day of the test.
+                You define the exposure groups and the representative measurements that decide
+                who is in the program.
               </p>
-            </li>
-            <li class="card">
-              <h3>Multi-unit clinics</h3>
-              <p>
-                One company, many units: records are readable across the company, added from any
-                unit, and changed only by the unit that created them.
-              </p>
-            </li>
-            <li class="card">
-              <h3>Three languages in the interface</h3>
-              <p>English, Spanish and Portuguese, with the same record underneath.</p>
             </li>
           </ul>
         </div>
       </section>
 
-      <section id="who-it-is-for" class="section" aria-labelledby="who-title">
+      <section id="security" class="section" aria-labelledby="security-title">
         <div class="container">
-          <h2 id="who-title" class="rule">Who it is for</h2>
-          <div class="two-col">
-            <div>
-              <ul class="checklist">
-                <li>
-                  <strong>Occupational health clinics</strong> that run audiometric testing for
-                  employer clients and need each client's program kept apart.
-                </li>
-                <li>
-                  <strong>Mobile audiometric testing providers</strong> who test on site and must
-                  keep the audiometer, calibration and test room with every record.
-                </li>
-              </ul>
-            </div>
-            <div>
-              <ul class="checklist">
-                <li>
-                  <strong>Employers running an in-house program</strong> who need the due lists,
-                  notifications and the OSHA 300 decision in one place.
-                </li>
-                <li>
-                  <strong>Industrial hygienists</strong> who define the exposure groups and the
-                  representative dosimetry that drive enrollment.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="compliance" class="section" aria-labelledby="compliance-title">
-        <div class="container">
-          <h2 id="compliance-title" class="rule">Built for compliance and security</h2>
+          <h2 id="security-title">Security and compliance, stated plainly</h2>
           <p class="section-intro">
             HCP Expert is designed to support the obligations of a covered entity or business
-            associate under HIPAA. It does not make certification claims; the controls below are
-            what the software does.
+            associate under HIPAA. We make no certification claim. What follows is what the
+            software does today.
           </p>
-          <ul class="grid">
-            <li class="card">
+          <ul class="controls">
+            <li>
               <h3>Rules from the official text</h3>
               <p>
-                Every normative table, including Appendix F, is generated from the official eCFR
-                text, and the source is kept with its hash. Nothing normative is typed in by hand.
+                Normative tables, Appendix F included, are generated from the official eCFR text,
+                and the source is kept with its hash. Nothing normative is typed in by hand.
               </p>
             </li>
-            <li class="card">
-              <h3>Multi-factor authentication</h3>
+            <li>
+              <h3>Two-factor sign-in for everyone</h3>
               <p>
-                Every account requires a time-based one-time password (TOTP) in addition to the
-                password. There is no way to opt out.
+                Every account needs a time-based one-time password (TOTP) besides the password.
+                There is no way to opt out.
               </p>
             </li>
-            <li class="card">
+            <li>
               <h3>Append-only audit trail</h3>
               <p>
-                Audit events are never updated or deleted, and each event is chained by hash to the
-                one before it, so tampering can be detected.
+                Audit events are never updated or deleted. Each one is chained by hash to the one
+                before it, so tampering can be detected.
               </p>
             </li>
-            <li class="card">
+            <li>
               <h3>Access to health information is logged</h3>
               <p>
-                Each access to protected health information is recorded in the audit trail with the
-                user, the record and the time.
+                Each access to protected health information is written to the audit trail with
+                the user, the record and the time.
               </p>
             </li>
-            <li class="card">
+            <li>
               <h3>No PHI sent to third parties</h3>
               <p>
-                Outbound connections go through a single gate that allows only listed destinations,
-                and no protected health information leaves for third-party services.
+                Outbound connections pass through a single gate that allows only listed
+                destinations. No protected health information leaves for third-party services.
               </p>
             </li>
-            <li class="card">
-              <h3>Role-based access per organization</h3>
+            <li>
+              <h3>Roles per organization, data per customer</h3>
               <p>
-                Permissions are granted by role within each organization and checked on every
+                Permissions are granted by role in each organization and checked on every
                 request. Data is isolated per customer at the database level.
               </p>
             </li>
           </ul>
+          <p class="site-promise">
+            This website sets no cookies and loads no trackers, third-party scripts or external
+            fonts.
+          </p>
         </div>
       </section>
 
-      <section id="contact" class="section" aria-labelledby="contact-title">
-        <div class="container">
-          <h2 id="contact-title" class="rule">Contact or request a demo</h2>
-          <div class="contact-box">
+      <section id="contact" class="section contact" aria-labelledby="contact-title">
+        <div class="container contact-grid">
+          <div>
+            <h2 id="contact-title">See it with your own program</h2>
             <p>
-              Tell us about your program — how many employers, workers and testing sites — and we
-              will get back to you to arrange a demonstration.
+              Tell us how many employers, workers and testing sites you have. We will write back
+              to arrange a demonstration with sample data.
             </p>
-            <p class="email">
-              <a href="mailto:contact@hcpexpert.com?subject=HCP%20Expert%20demo%20request"
-                >contact@hcpexpert.com</a
-              >
-            </p>
+          </div>
+          <div class="contact-action">
+            <a
+              class="button button-contrast"
+              href="mailto:contact@hcpexpert.com?subject=HCP%20Expert%20demo%20request"
+              >Email contact@hcpexpert.com</a
+            >
             <p>HLCS Systems LLC, United States.</p>
           </div>
         </div>
@@ -273,9 +695,17 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container">
-        <p>&copy; 2026 HLCS Systems LLC &middot; <a href="https://hcpexpert.com">hcpexpert.com</a></p>
-        <p>HCP Expert is a product of HLCS Systems LLC.</p>
+      <div class="container footer-row">
+        <p>&copy; 2026 HLCS Systems LLC. HCP Expert is a product of HLCS Systems LLC.</p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="#what-it-does">What it does</a></li>
+            <li><a href="#who-it-is-for">Who it is for</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="https://app.hcpexpert.com">Sign in</a></li>
+          </ul>
+        </nav>
       </div>
     </footer>
   </body>
