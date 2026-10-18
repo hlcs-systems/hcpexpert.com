@@ -799,6 +799,34 @@ figcaption {
   font-size: 1.2rem;
 }
 
+/* Text pages (the privacy notice): one column of prose, at reading width. */
+.page {
+  padding: 3rem 0 4rem;
+}
+
+.page .container {
+  max-width: 44rem;
+}
+
+.page h2 {
+  margin-top: 2rem;
+  font-size: 1.35rem;
+}
+
+.page .lede {
+  color: var(--muted);
+}
+
+/* Real screenshots of the system: light and dark pairs chosen by the theme. */
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -24px rgb(17 22 29 / 45%);
+}
+
 @media print {
   .site-header {
     position: static;

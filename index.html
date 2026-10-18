@@ -156,82 +156,20 @@
           </div>
 
           <figure class="hero-figure">
-            <svg
-              class="illo"
-              viewBox="0 0 480 420"
-              width="480"
-              height="420"
-              role="img"
-              aria-labelledby="illo-audiogram-title illo-audiogram-desc"
-            >
-              <title id="illo-audiogram-title">Sample audiogram with a standard threshold shift</title>
-              <desc id="illo-audiogram-desc">
-                Left ear of a fictitious worker. The 2026 annual test is compared with the 2023
-                baseline from 500 to 8000 hertz. At 2000, 3000 and 4000 hertz the thresholds are
-                10, 15 and 15 decibels worse, an average shift of 13.3 decibels, which is marked
-                as a standard threshold shift.
-              </desc>
-              <rect class="i-card" x="0.5" y="0.5" width="479" height="419" rx="14" />
-              <text class="i-text i-strong" x="24" y="34" font-size="16">Sample worker, left ear</text>
-              <g font-size="13">
-                <line class="i-baseline" x1="24" y1="56" x2="54" y2="56" />
-                <text class="i-muted" x="62" y="60.5">Baseline, 2023</text>
-                <line class="i-current" x1="176" y1="56" x2="206" y2="56" />
-                <text class="i-muted" x="214" y="60.5">Annual test, 2026</text>
-              </g>
-
-              <rect class="i-tint" x="179" y="96" width="162" height="240" rx="4" />
-              <g class="i-grid">
-                <path d="M64 96H456M64 120H456M64 144H456M64 168H456M64 192H456M64 216H456M64 240H456M64 264H456M64 288H456M64 312H456M64 336H456" />
-                <path d="M84 96V336M142.7 96V336M201.3 96V336M260 96V336M318.7 96V336M377.3 96V336M436 96V336" />
-              </g>
-              <g class="i-muted" font-size="12" text-anchor="middle">
-                <text x="84" y="86">500</text>
-                <text x="142.7" y="86">1000</text>
-                <text x="201.3" y="86">2000</text>
-                <text x="260" y="86">3000</text>
-                <text x="318.7" y="86">4000</text>
-                <text x="377.3" y="86">6000</text>
-                <text x="436" y="86">8000</text>
-              </g>
-              <g class="i-muted" font-size="12" text-anchor="end">
-                <text x="54" y="124">0</text>
-                <text x="54" y="172">20</text>
-                <text x="54" y="220">40</text>
-                <text x="54" y="268">60</text>
-                <text x="54" y="316">80</text>
-              </g>
-              <text class="i-muted" font-size="12" x="24" y="362">Hz across, dB HL down</text>
-
-              <polyline
-                class="i-baseline"
-                points="84,132 142.7,132 201.3,144 260,156 318.7,168 377.3,168 436,156"
-              />
-              <path
-                class="i-baseline-mark"
-                d="M79 127l10 10m-10 0l10-10M137.7 127l10 10m-10 0l10-10M196.3 139l10 10m-10 0l10-10M255 151l10 10m-10 0l10-10M313.7 163l10 10m-10 0l10-10M372.3 163l10 10m-10 0l10-10M431 151l10 10m-10 0l10-10"
-              />
-              <polyline
-                class="i-current"
-                points="84,132 142.7,144 201.3,168 260,192 318.7,204 377.3,192 436,168"
-              />
-              <path
-                class="i-current-mark"
-                d="M78 126l12 12m-12 0l12-12M136.7 138l12 12m-12 0l12-12M195.3 162l12 12m-12 0l12-12M254 186l12 12m-12 0l12-12M312.7 198l12 12m-12 0l12-12M371.3 186l12 12m-12 0l12-12M430 162l12 12m-12 0l12-12"
-              />
-
-              <g font-size="12" text-anchor="middle">
-                <text class="i-primary i-strong" x="201.3" y="196">+10</text>
-                <text class="i-primary i-strong" x="260" y="220">+15</text>
-                <text class="i-primary i-strong" x="318.7" y="232">+15</text>
-              </g>
-
-              <rect class="i-flag" x="24" y="376" width="432" height="30" rx="8" />
-              <text class="i-flag-text i-strong" x="38" y="396" font-size="13.5">
-                STS: average shift of 13.3 dB at 2, 3 and 4 kHz
-              </text>
-            </svg>
-            <figcaption>Illustration with fictitious data. 29 CFR 1910.95(g)(10).</figcaption>
+            <picture>
+              <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/shots/audiogram.dark.webp">
+              <source type="image/webp" srcset="/shots/audiogram.light.webp">
+              <source media="(prefers-color-scheme: dark)" srcset="/shots/audiogram.dark.png">
+              <img
+                class="shot"
+                src="/shots/audiogram.light.png"
+                width="926"
+                height="1066"
+                alt="Right ear of a fictitious worker in HCP Expert: the annual test of October 2, 2026 compared with the reference of October 1, 2024, from 125 to 8000 hertz. The shift at 2000, 3000 and 4000 hertz is +10, +15 and +15 decibels, an average of +13.3 decibels. Below the chart, the method: OSHA standard threshold shift, 1910.95(g)(10)(i), version 1.0.0, and the baseline used."
+                decoding="async"
+             >
+            </picture>
+            <figcaption>Screenshot of HCP Expert with fictitious data. 29 CFR 1910.95(g)(10).</figcaption>
           </figure>
         </div>
       </section>
@@ -337,58 +275,20 @@
               </ul>
             </div>
             <figure class="feature-figure">
-              <svg
-                class="illo"
-                viewBox="0 0 480 300"
-                width="480"
-                height="300"
-                role="img"
-                aria-labelledby="illo-due-title illo-due-desc"
-              >
-                <title id="illo-due-title">Sample due list</title>
-                <desc id="illo-due-desc">
-                  Four items for fictitious workers of Sample Manufacturing: an annual audiogram
-                  overdue since September 12; a hearing protector replacement due in 9 days; a
-                  baseline audiogram due on November 3; and annual training up to date.
-                </desc>
-                <rect class="i-card" x="0.5" y="0.5" width="479" height="299" rx="14" />
-                <text class="i-text i-strong" x="24" y="36" font-size="16">Due, Sample Manufacturing</text>
-                <path class="i-sep" d="M24 54H456M24 114H456M24 174H456M24 234H456" />
-
-                <g>
-                  <rect class="i-bar-danger" x="24" y="66" width="4" height="36" rx="2" />
-                  <text class="i-text i-strong" x="40" y="80" font-size="14.5">Annual audiogram</text>
-                  <text class="i-muted" x="40" y="99" font-size="13">Sample worker A</text>
-                  <text class="i-danger i-strong" x="456" y="90" font-size="13.5" text-anchor="end">
-                    Overdue since Sep 12
-                  </text>
-                </g>
-                <g>
-                  <rect class="i-bar-warn" x="24" y="126" width="4" height="36" rx="2" />
-                  <text class="i-text i-strong" x="40" y="140" font-size="14.5">Hearing protector replacement</text>
-                  <text class="i-muted" x="40" y="159" font-size="13">Sample worker B</text>
-                  <text class="i-warn i-strong" x="456" y="150" font-size="13.5" text-anchor="end">
-                    Due in 9 days
-                  </text>
-                </g>
-                <g>
-                  <rect class="i-bar-muted" x="24" y="186" width="4" height="36" rx="2" />
-                  <text class="i-text i-strong" x="40" y="200" font-size="14.5">Baseline audiogram</text>
-                  <text class="i-muted" x="40" y="219" font-size="13">Sample worker C</text>
-                  <text class="i-muted i-strong" x="456" y="210" font-size="13.5" text-anchor="end">
-                    Due Nov 3
-                  </text>
-                </g>
-                <g>
-                  <rect class="i-bar-ok" x="24" y="246" width="4" height="36" rx="2" />
-                  <text class="i-text i-strong" x="40" y="260" font-size="14.5">Annual training</text>
-                  <text class="i-muted" x="40" y="279" font-size="13">Sample worker D</text>
-                  <text class="i-ok i-strong" x="456" y="270" font-size="13.5" text-anchor="end">
-                    Up to date
-                  </text>
-                </g>
-              </svg>
-              <figcaption>Illustration with fictitious data.</figcaption>
+              <picture>
+                <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/shots/worklist.dark.webp">
+                <source type="image/webp" srcset="/shots/worklist.light.webp">
+                <source media="(prefers-color-scheme: dark)" srcset="/shots/worklist.dark.png">
+                <img
+                  class="shot"
+                  src="/shots/worklist.light.png"
+                  width="1200"
+                  height="1260"
+                  alt="The Worklist of HCP Expert for a fictitious program: two overdue items, an OSHA 300 Log entry nine days overdue and a training renewal, then two due soon, among them the written STS notice to the worker within 21 days. Each item names the worker, the employer, the due date and the action to take."
+                  decoding="async"
+               >
+              </picture>
+              <figcaption>Screenshot of HCP Expert with fictitious data.</figcaption>
             </figure>
           </article>
 
@@ -416,62 +316,20 @@
               </ul>
             </div>
             <figure class="feature-figure">
-              <svg
-                class="illo"
-                viewBox="0 0 480 340"
-                width="480"
-                height="340"
-                role="img"
-                aria-labelledby="illo-timeline-title illo-timeline-desc"
-              >
-                <title id="illo-timeline-title">Sample exposure timeline of a worker</title>
-                <desc id="illo-timeline-desc">
-                  Timeline from 2022 to 2026 for a fictitious worker. Press operator in the
-                  Stamping exposure group, measured at 91 dBA, until 2024; then line lead in the
-                  Assembly group, measured at 86 dBA. Earmuffs were issued in 2022, 2023, 2024 and
-                  2025. Audiograms were recorded as a baseline in 2022 and then every year.
-                </desc>
-                <rect class="i-card" x="0.5" y="0.5" width="479" height="339" rx="14" />
-                <text class="i-text i-strong" x="24" y="36" font-size="16">Sample worker, exposure timeline</text>
-
-                <text class="i-muted" x="24" y="68" font-size="12.5">Position</text>
-                <rect class="i-seg-a" x="24" y="76" width="212" height="30" rx="6" />
-                <rect class="i-seg-b" x="240" y="76" width="216" height="30" rx="6" />
-                <text class="i-text" x="36" y="96" font-size="13.5">Press operator</text>
-                <text class="i-text" x="252" y="96" font-size="13.5">Line lead</text>
-
-                <text class="i-muted" x="24" y="130" font-size="12.5">Exposure group and measurement in force</text>
-                <rect class="i-seg-a" x="24" y="138" width="212" height="30" rx="6" />
-                <rect class="i-seg-b" x="240" y="138" width="216" height="30" rx="6" />
-                <text class="i-text" x="36" y="158" font-size="13.5">Stamping, TWA 91 dBA</text>
-                <text class="i-text" x="252" y="158" font-size="13.5">Assembly, TWA 86 dBA</text>
-
-                <text class="i-muted" x="24" y="196" font-size="12.5">Hearing protector issued</text>
-                <path class="i-rail" d="M24 216H456" />
-                <path
-                  class="i-diamond"
-                  d="M50 208l8 8-8 8-8-8zM158 208l8 8-8 8-8-8zM266 208l8 8-8 8-8-8zM374 208l8 8-8 8-8-8z"
-                />
-
-                <text class="i-muted" x="24" y="252" font-size="12.5">Audiograms</text>
-                <path class="i-rail" d="M24 272H456" />
-                <circle class="i-dot-open" cx="60" cy="272" r="7" />
-                <g class="i-dot-done">
-                  <circle cx="168" cy="272" r="7" />
-                  <circle cx="276" cy="272" r="7" />
-                  <circle cx="384" cy="272" r="7" />
-                </g>
-                <text class="i-muted" x="60" y="296" font-size="11.5" text-anchor="middle">Baseline</text>
-
-                <g class="i-muted" font-size="12" text-anchor="middle">
-                  <text x="24" y="322" text-anchor="start">2022</text>
-                  <text x="132" y="322">2023</text>
-                  <text x="240" y="322">2024</text>
-                  <text x="348" y="322">2025</text>
-                  <text x="456" y="322" text-anchor="end">2026</text>
-                </g>
-              </svg>
-              <figcaption>Illustration with fictitious data.</figcaption>
+              <picture>
+                <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/shots/timeline.dark.webp">
+                <source type="image/webp" srcset="/shots/timeline.light.webp">
+                <source media="(prefers-color-scheme: dark)" srcset="/shots/timeline.dark.png">
+                <img
+                  class="shot"
+                  src="/shots/timeline.light.png"
+                  width="1200"
+                  height="664"
+                  alt="Exposure timeline of a fictitious worker from 2019 to today: press operator in the Stamping group; the group's measurement, an 8-hour TWA of 83.0 dB below the action level and then 87.5 dB at or above it; two other hazards; and what the group requires, earplugs and training, with the periods covered by a record and the gaps without one."
+                  decoding="async"
+               >
+              </picture>
+              <figcaption>Screenshot of HCP Expert with fictitious data.</figcaption>
             </figure>
           </article>
 
@@ -490,59 +348,18 @@
               </ul>
             </div>
             <figure class="feature-figure">
-              <svg
-                class="illo"
-                viewBox="0 0 480 340"
-                width="480"
-                height="340"
-                role="img"
-                aria-labelledby="illo-report-title illo-report-desc"
-              >
-                <title id="illo-report-title">Sample test report with a verification code</title>
-                <desc id="illo-report-desc">
-                  A one-page audiometric test report of a fictitious clinic with a QR code in the
-                  header, two small audiograms, a signature line and the SHA-256 fingerprint in the
-                  footer. Next to it, the public check reads: document confirmed, version 1,
-                  current.
-                </desc>
-                <rect class="i-card" x="0.5" y="0.5" width="479" height="339" rx="14" />
-
-                <rect class="i-paper" x="24" y="24" width="204" height="292" rx="6" />
-                <rect class="i-seg-b" x="38" y="40" width="30" height="30" rx="6" />
-                <text class="i-text i-strong" x="76" y="53" font-size="12">Sample Clinic</text>
-                <text class="i-muted" x="76" y="67" font-size="10">Test report</text>
-                <g class="i-qr">
-                  <path d="M180 38h34v34h-34zM185 43v24h24v-24z" fill-rule="evenodd" />
-                  <path d="M190 48h5v5h-5zM199 48h5v5h-5zM194.5 52.500h5v5h-5zM190 57h5v5h-5zM199 57h5v5h-5z" />
-                </g>
-                <path class="i-sep" d="M38 86H214" />
-                <g class="i-skeleton">
-                  <rect x="38" y="98" width="110" height="7" rx="3.5" />
-                  <rect x="38" y="112" width="160" height="7" rx="3.5" />
-                  <rect x="38" y="126" width="84" height="7" rx="3.5" />
-                </g>
-                <rect class="i-mini" x="38" y="148" width="84" height="78" rx="4" />
-                <rect class="i-mini" x="130" y="148" width="84" height="78" rx="4" />
-                <polyline class="i-mini-right" points="46,166 58,166 70,170 82,178 94,184 112,178" />
-                <polyline class="i-mini-left" points="138,166 150,168 162,176 174,190 186,198 204,188" />
-                <g class="i-skeleton">
-                  <rect x="38" y="242" width="176" height="7" rx="3.5" />
-                  <rect x="38" y="256" width="130" height="7" rx="3.5" />
-                </g>
-                <path class="i-sep" d="M38 284H130" />
-                <text class="i-muted" x="38" y="302" font-size="10.5">SHA-256 9f2c…e41a</text>
-
-                <path class="i-link" d="M216 55C250 55 236 120 262 120" />
-                <rect class="i-tint-card" x="256" y="84" width="200" height="172" rx="10" />
-                <circle class="i-ok-fill" cx="284" cy="116" r="12" />
-                <path class="i-check" d="M278 116.500l4.5 4.5 7.5-9" />
-                <text class="i-text i-strong" x="306" y="121.5" font-size="15">Confirmed</text>
-                <text class="i-muted" x="274" y="156" font-size="13">Audiometric test report</text>
-                <text class="i-muted" x="274" y="178" font-size="13">Issued by Sample Clinic</text>
-                <text class="i-text i-strong" x="274" y="204" font-size="13">Version 1, current</text>
-                <text class="i-muted" x="274" y="234" font-size="12">No test data is shown</text>
-              </svg>
-              <figcaption>Illustration with fictitious data. The code in the drawing is not a working QR code.</figcaption>
+              <picture>
+                <source type="image/webp" srcset="/shots/report.light.webp">
+                <img
+                  class="shot"
+                  src="/shots/report.light.png"
+                  width="1200"
+                  height="1289"
+                  alt="A one-page audiometric test record issued by a fictitious clinic in HCP Expert, with the QR code to verify it, the employee, exam and audiometer sections, the two audiograms, the thresholds table, the classification per ear with the version of each calculation, and the electronic attestation."
+                  decoding="async"
+               >
+              </picture>
+              <figcaption>Screenshot of HCP Expert with fictitious data. The QR code in the sample points to a test environment.</figcaption>
             </figure>
           </article>
 
@@ -633,8 +450,9 @@
             <li>
               <h3>Two-factor sign-in for everyone</h3>
               <p>
-                Every account needs a time-based one-time password (TOTP) besides the password.
-                There is no way to opt out.
+                Every account needs a second factor besides the password: a passkey, a security
+                key or an authenticator app. There is no way to opt out, and SMS or e-mail codes
+                are not offered.
               </p>
             </li>
             <li>
@@ -703,7 +521,7 @@
             <li><a href="#who-it-is-for">Who it is for</a></li>
             <li><a href="#security">Security</a></li>
             <li><a href="#contact">Contact</a></li>
-            <li><a href="https://app.hcpexpert.com">Sign in</a></li>
+            <li><a href="/privacy">Privacy</a></li>
           </ul>
         </nav>
       </div>

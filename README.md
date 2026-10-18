@@ -3,7 +3,8 @@
 Public site of **HCP Expert**, a product of HLCS Systems LLC.
 
 Static HTML and CSS, no build step, no JavaScript, no trackers, no cookies, no external fonts.
-Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
+Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`. Live since
+2026-10-18 (`privacy.html` is the privacy notice of the site).
 
 ## Rules of the site
 
@@ -11,7 +12,10 @@ Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main
 - No claim the product does not support: "designed to support HIPAA obligations", never
   "certified" or "compliant".
 - No customer, testimonial or number that is not real. No price.
-- Illustrations use fictitious data ("Sample worker", "Sample Clinic") and say so in the caption.
+- Images are **real screenshots of the system** with fictitious data ("Sample Worker", "SAMPLE
+  Manufacturing"), produced by `pnpm --filter @hcp/e2e captures` in the product repository and
+  reduced to 1200 px (PNG + WebP, light and dark) — never drawings that contradict the product.
+  Each caption says so. The one remaining drawing (the four steps after a test) has no data.
 - In English, "noise" or "sound pressure level".
 - Contrast AA. Contact: contact@hcpexpert.com.
 
@@ -19,16 +23,31 @@ Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main
 
 | File                        | What it is                                                                 |
 | --------------------------- | -------------------------------------------------------------------------- |
-| `index.html`                | The one page. Illustrations are inline SVG, styled by `styles.css`         |
+| `index.html`                | The home page. Figures are `<picture>` pairs from `shots/`                 |
+| `privacy.html`              | Privacy notice of the website (linked in every footer)                     |
+| `shots/`                    | Screenshots of the system, light and dark, PNG and WebP, 1200 px wide      |
 | `styles.css`                | The only stylesheet. Light and dark by `prefers-color-scheme`              |
 | `404.html`                  | Not-found page (`noindex`)                                                 |
-| `brand/og-image.svg`        | Source of the social image                                                 |
-| `brand/og-image.png`        | Social image, 1200 x 630, rendered from the SVG                            |
-| `robots.txt`, `sitemap.xml` | One URL. Update `lastmod` when the page changes                            |
+| `brand/og-image.html`       | Source of the social image (logo + the real audiogram screenshot)          |
+| `brand/og-image.png`        | Social image, 1200 x 630, rendered from the HTML                           |
+| `robots.txt`, `sitemap.xml` | Two URLs. Update `lastmod` when a page changes                             |
 | `docs/`                     | Notes for the owner (Portuguese). The workflow leaves them out of the site |
 
 This repository is public: what is in `docs/` is not served by the site, but it can be read on
 GitHub.
+
+## What changed on 2026-10-18 (first publication)
+
+- **Real screenshots** replace four of the five illustrations: the right-ear comparison chart with
+  the shift calculation (hero), the Worklist, the exposure timeline and the full one-page test
+  record. The eight conflicts with the product's rules listed in ADR 0080 of the product
+  repository are gone with the drawings. Dates in the sample scene are relative to the day the
+  capture runs, so a re-run never looks stale.
+- **Privacy notice** at `/privacy`, linked in the footer of every page and in the sitemap.
+- **Security section**: the second factor is a passkey, a security key or an authenticator app
+  (not only TOTP), as the product does since ADR 0110.
+- **"Sign in" left the footer** until `app.hcpexpert.com` exists.
+- **Social image** rendered from `brand/og-image.html` with the real audiogram.
 
 ## What changed on 2026-09-27
 
@@ -89,10 +108,9 @@ python3 -m http.server 4173          # serve this folder
 npx --yes html-validate index.html 404.html
 ```
 
-To render the social image again after editing `brand/og-image.svg`, open
-`http://localhost:4173/brand/og-image.svg` in a 1200 x 630 viewport and save a screenshot as
-`brand/og-image.png` (done with Playwright's Chromium on 2026-09-27). The text of the image is
-drawn with the system font of the machine that renders it.
+To render the social image again after editing `brand/og-image.html`, open it in a 1200 x 630
+viewport and save a screenshot as `brand/og-image.png` (done with Playwright's Chromium on
+2026-10-18). The text of the image is drawn with the system font of the machine that renders it.
 
 ## After the DNS points here
 
