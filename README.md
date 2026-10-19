@@ -36,6 +36,13 @@ Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main
 This repository is public: what is in `docs/` is not served by the site, but it can be read on
 GitHub.
 
+## What changed on 2026-10-18 (evening): the free trial
+
+- **"Start a free trial"** is the primary action in the header and the hero, pointing to
+  `https://trial.hcpexpert.com/trial` (the public sign-up of the seven-day trial, fictional data
+  only); "Request a demo" is the secondary action and keeps the contact band. **"Sign in"** is back
+  in the footer, pointing to `https://trial.hcpexpert.com`. The privacy notice names the trial.
+
 ## What changed on 2026-10-18 (first publication)
 
 - **Real screenshots** replace four of the five illustrations: the right-ear comparison chart with
