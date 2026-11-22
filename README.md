@@ -36,6 +36,17 @@ Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main
 This repository is public: what is in `docs/` is not served by the site, but it can be read on
 GitHub.
 
+## What changed on 2026-11-22: the source of each trial sign-up
+
+- **"Start a free trial"** carries a campaign tag: `?src=site-home` on the home page and
+  `?src=site-privacy` on the privacy notice. The trial sign-up keeps the tag with the trial company
+  and shows it in the operator console (ADR 0153 of the product repository). Outreach links point
+  straight to `https://trial.hcpexpert.com/trial?src=<channel>`, because this site has no script to
+  carry a tag from one page to the next. Still no cookie, no tracker, no third-party script.
+- **Privacy notice** says that the sign-up keeps the tag of the link, when there is one.
+- Google Search Console (domain property, DNS TXT) and Bing Webmaster Tools (imported) verified;
+  `sitemap.xml` submitted and processed.
+
 ## What changed on 2026-10-18 (evening): the free trial
 
 - **"Start a free trial"** is the primary action in the header and the hero, pointing to
