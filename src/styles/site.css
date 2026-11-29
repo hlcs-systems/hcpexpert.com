@@ -1055,3 +1055,8 @@ figcaption {
 .contact-action a:not(.button) {
   color: var(--band-muted);
 }
+
+/* The answer is read first: it takes the text color, not the muted one of a lede. */
+.page .answer {
+  color: var(--text);
+}
