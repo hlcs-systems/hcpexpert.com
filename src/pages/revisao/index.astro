@@ -1,0 +1,23 @@
+---
+// Lista de revisão do Dr. Hugo. Só existe na prévia (astro dev e build:all): nunca é publicada.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../site.config';
+import { SHOW_DRAFTS, routes } from '../../lib/pages';
+
+export const partial = false;
+if (!SHOW_DRAFTS) return new Response(null, { status: 404 });
+const all = await routes();
+const drafts = all.filter((r) => r.draft);
+const live = all.filter((r) => !r.draft);
+---
+
+<Base title={`${site.strings.reviewTitle} | ${site.brand}`} description="Lista interna de revisão das páginas do site, visível só na prévia local e nunca publicada no endereço público." source="review" noindex mainClass="page">
+  <div class="container">
+    <h1>{site.strings.reviewTitle}</h1>
+    <p class="lede">Só na prévia. {drafts.length} em rascunho, {live.length} aprovadas.</p>
+    <h2>Em rascunho, à espera da revisão</h2>
+    <ol>{drafts.map((r) => <li><a href={r.href}>{r.href}</a></li>)}</ol>
+    <h2>Aprovadas (vão ao ar)</h2>
+    <ol>{live.map((r) => <li><a href={r.href}>{r.href}</a> <span class="cite">{r.lastmod}</span></li>)}</ol>
+  </div>
+</Base>

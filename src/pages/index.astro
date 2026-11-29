@@ -1,0 +1,420 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+import { abs, ORG_ID } from '../lib/schema';
+
+// The home page as it was published on 2026-11-22, inside the shared mould.
+const software = {
+  '@type': 'SoftwareApplication',
+  '@id': `${site.url}/#software`,
+  name: site.brand,
+  url: `${site.url}/`,
+  image: abs(site.ogImage),
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'Occupational health software',
+  operatingSystem: 'Web browser',
+  inLanguage: ['en-US', 'es', 'pt-BR'],
+  description:
+    'Software for OSHA hearing conservation programs under 29 CFR 1910.95: audiometric testing, baselines, standard threshold shift, exposure groups, due lists, employee notification and the OSHA 300 recordability decision under 29 CFR 1904.10.',
+  featureList: [
+    'Audiometric test capture with audiometer, calibration and test room on record',
+    'Baseline and revised baseline audiograms per ear',
+    'Standard threshold shift with optional age correction from Appendix F',
+    'Due lists for baseline, annual and retest audiograms',
+    'Written STS notification and OSHA 300 recordability decision',
+    'Similar exposure groups with representative noise measurements',
+    'Hearing protector issue, training and exam records with due dates',
+    'Immutable test reports with SHA-256 hash and QR verification',
+  ],
+  audience: {
+    '@type': 'BusinessAudience',
+    audienceType: 'Occupational health clinics, mobile audiometric testing providers, employers and industrial hygienists',
+  },
+  publisher: { '@id': ORG_ID },
+};
+---
+
+<Base
+  title="HCP Expert: OSHA hearing conservation program software"
+  description="Software for OSHA hearing conservation programs under 29 CFR 1910.95: audiometric testing, baselines, STS, due lists and OSHA 300 recordkeeping in one record."
+  ogDescription="Audiometric testing, baselines, standard threshold shift, exposure groups, due lists, employee notification and the OSHA 300 decision, kept in one record with the rule next to every result."
+  source="home"
+  schema={[software]}
+>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">Hearing conservation program software that shows its work.</h1>
+            <p class="lede">
+              HCP Expert keeps the whole OSHA hearing conservation program in one record:
+              audiometric testing, baselines, standard threshold shift, employee notification and
+              the OSHA 300 decision. Every result sits next to the sentence of 29 CFR 1910.95 that
+              it answers.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://trial.hcpexpert.com/trial?src=site-home">Start a free trial</a>
+              <a class="button button-outline" href="#contact">Request a demo</a>
+            </div>
+            <p class="hero-note">
+              Seven days, free, with a complete sample program. No card and no contract: the trial
+              runs on fictional data only. Built for the United States; the rules are read from the
+              official eCFR text of 29 CFR 1910.95 and 29 CFR 1904.10.
+            </p>
+          </div>
+
+          <figure class="hero-figure">
+            <picture>
+              <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/shots/audiogram.dark.webp">
+              <source type="image/webp" srcset="/shots/audiogram.light.webp">
+              <source media="(prefers-color-scheme: dark)" srcset="/shots/audiogram.dark.png">
+              <img
+                class="shot"
+                src="/shots/audiogram.light.png"
+                width="926"
+                height="1066"
+                alt="Right ear of a fictitious worker in HCP Expert: the annual test of October 2, 2026 compared with the reference of October 1, 2024, from 125 to 8000 hertz. The shift at 2000, 3000 and 4000 hertz is +10, +15 and +15 decibels, an average of +13.3 decibels. Below the chart, the method: OSHA standard threshold shift, 1910.95(g)(10)(i), version 1.0.0, and the baseline used."
+                decoding="async"
+             >
+            </picture>
+            <figcaption>Screenshot of HCP Expert with fictitious data. 29 CFR 1910.95(g)(10).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="what-it-does" class="section" aria-labelledby="what-title">
+        <div class="container">
+          <h2 id="what-title">What it does</h2>
+          <p class="section-intro">
+            The audiometric testing program from the test room to the OSHA 300 log, recorded once
+            and evaluated against the standard.
+          </p>
+
+          <article class="feature">
+            <div class="feature-copy">
+              <h3>From the audiogram to the OSHA 300 decision</h3>
+              <p>
+                Each test is recorded with the audiometer, its calibration and the test room. The
+                result compares it with the baseline of each ear, and what the standard requires
+                next becomes an item with a date.
+              </p>
+              <ul class="points">
+                <li>
+                  Standard threshold shift per ear, with the optional age correction generated from
+                  the Appendix F tables. <span class="cite">1910.95(g)(10); Appendix F</span>
+                </li>
+                <li>
+                  Baseline and revised baseline kept per ear; the professional decides each
+                  revision. <span class="cite">1910.95(g)(9)</span>
+                </li>
+                <li>
+                  Written notification to the employee and the recordability decision, each with
+                  the rule quoted. <span class="cite">1910.95(g)(8); 1904.10</span>
+                </li>
+              </ul>
+            </div>
+            <figure class="feature-figure">
+              <svg
+                class="illo"
+                viewBox="0 0 480 300"
+                width="480"
+                height="300"
+                role="img"
+                aria-labelledby="illo-flow-title illo-flow-desc"
+              >
+                <title id="illo-flow-title">What follows a test with a standard threshold shift</title>
+                <desc id="illo-flow-desc">
+                  Four steps in order for a fictitious test: test recorded on September 3; standard
+                  threshold shift evaluated per ear; employee notified in writing, due within 21
+                  days; OSHA 300 recordability decided under 1904.10.
+                </desc>
+                <rect class="i-card" x="0.5" y="0.5" width="479" height="299" rx="14" />
+                <path class="i-rail" d="M46 50V250" />
+                <g>
+                  <circle class="i-dot-done" cx="46" cy="50" r="11" />
+                  <path class="i-check" d="M40.5 50.5l4 4 7-8" />
+                  <text class="i-text i-strong" x="74" y="47" font-size="15">Test recorded</text>
+                  <text class="i-muted" x="74" y="66" font-size="13">
+                    Sep 3, with audiometer, calibration and room
+                  </text>
+                </g>
+                <g>
+                  <circle class="i-dot-done" cx="46" cy="117" r="11" />
+                  <path class="i-check" d="M40.5 117.5l4 4 7-8" />
+                  <text class="i-text i-strong" x="74" y="114" font-size="15">STS evaluated, per ear</text>
+                  <text class="i-muted" x="74" y="133" font-size="13">
+                    Left ear: shift of 13.3 dB against baseline
+                  </text>
+                </g>
+                <g>
+                  <circle class="i-dot-open" cx="46" cy="184" r="10" />
+                  <text class="i-text i-strong" x="74" y="181" font-size="15">Notify the employee in writing</text>
+                  <text class="i-warn i-strong" x="74" y="200" font-size="13">Due within 21 days</text>
+                </g>
+                <g>
+                  <circle class="i-dot-open" cx="46" cy="250" r="10" />
+                  <text class="i-text i-strong" x="74" y="247" font-size="15">Decide the OSHA 300 entry</text>
+                  <text class="i-muted" x="74" y="266" font-size="13">
+                    Recordability under 29 CFR 1904.10
+                  </text>
+                </g>
+              </svg>
+              <figcaption>Illustration with fictitious data.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature feature-flip">
+            <div class="feature-copy">
+              <h3>Who is due, and what is overdue</h3>
+              <p>
+                A due list for the program and a queue for the day. An overdue item raises an alert
+                that stays until someone resolves it, not until someone sees it.
+              </p>
+              <ul class="points">
+                <li>
+                  Baseline, annual and retest audiograms, with the date each one is due.
+                  <span class="cite">1910.95(g)(5), (g)(6), (g)(7)</span>
+                </li>
+                <li>
+                  Hearing protector replacement, training and exams required by the exposure group,
+                  with the due date derived from the interval your program declares.
+                </li>
+                <li>Add workers to the queue of a day one by one or in a batch.</li>
+              </ul>
+            </div>
+            <figure class="feature-figure">
+              <picture>
+                <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/shots/worklist.dark.webp">
+                <source type="image/webp" srcset="/shots/worklist.light.webp">
+                <source media="(prefers-color-scheme: dark)" srcset="/shots/worklist.dark.png">
+                <img
+                  class="shot"
+                  src="/shots/worklist.light.png"
+                  width="1200"
+                  height="1260"
+                  alt="The Worklist of HCP Expert for a fictitious program: two overdue items, an OSHA 300 Log entry nine days overdue and a training renewal, then two due soon, among them the written STS notice to the worker within 21 days. Each item names the worker, the employer, the due date and the action to take."
+                  decoding="async"
+               >
+              </picture>
+              <figcaption>Screenshot of HCP Expert with fictitious data.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature">
+            <div class="feature-copy">
+              <h3>Exposure, from the group to the worker</h3>
+              <p>
+                Similar exposure groups carry the representative noise measurement and the action
+                level as recorded data. Each worker's exposure timeline is read from the positions
+                held, so enrollment follows exposure.
+              </p>
+              <ul class="points">
+                <li>
+                  The measurement in force for each group, with the source document attached.
+                  <span class="cite">1910.95(c)(1), (d)</span>
+                </li>
+                <li>
+                  What the group requires: hearing protectors from your own catalog, training and
+                  exams.
+                </li>
+                <li>
+                  One timeline per worker and employer: position, group, measurement and the
+                  protectors issued.
+                </li>
+              </ul>
+            </div>
+            <figure class="feature-figure">
+              <picture>
+                <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/shots/timeline.dark.webp">
+                <source type="image/webp" srcset="/shots/timeline.light.webp">
+                <source media="(prefers-color-scheme: dark)" srcset="/shots/timeline.dark.png">
+                <img
+                  class="shot"
+                  src="/shots/timeline.light.png"
+                  width="1200"
+                  height="664"
+                  alt="Exposure timeline of a fictitious worker from 2019 to today: press operator in the Stamping group; the group's measurement, an 8-hour TWA of 83.0 dB below the action level and then 87.5 dB at or above it; two other hazards; and what the group requires, earplugs and training, with the periods covered by a record and the gaps without one."
+                  decoding="async"
+               >
+              </picture>
+              <figcaption>Screenshot of HCP Expert with fictitious data.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature feature-flip">
+            <div class="feature-copy">
+              <h3>A report anyone can verify</h3>
+              <p>
+                Each test report is stored as an immutable document with a SHA-256 hash. The QR
+                code on the page opens a public check that confirms the document without showing
+                the test or the name of the worker.
+              </p>
+              <ul class="points">
+                <li>The check says whether a newer version exists, so an old paper is not mistaken for the current one.</li>
+                <li>Correcting a report creates a new version with the reason. The earlier one is kept.</li>
+                <li>The signature is applied to the hash of the document the professional opened.</li>
+              </ul>
+            </div>
+            <figure class="feature-figure">
+              <picture>
+                <source type="image/webp" srcset="/shots/report.light.webp">
+                <img
+                  class="shot"
+                  src="/shots/report.light.png"
+                  width="1200"
+                  height="1289"
+                  alt="A one-page audiometric test record issued by a fictitious clinic in HCP Expert, with the QR code to verify it, the employee, exam and audiometer sections, the two audiograms, the thresholds table, the classification per ear with the version of each calculation, and the electronic attestation."
+                  decoding="async"
+               >
+              </picture>
+              <figcaption>Screenshot of HCP Expert with fictitious data. The QR code in the sample points to a test environment.</figcaption>
+            </figure>
+          </article>
+
+          <h3 class="also-title">Also in the record</h3>
+          <dl class="also">
+            <div>
+              <dt>Audiometers, calibration and test rooms</dt>
+              <dd>
+                The state of the calibration is evaluated on the date of the test, and the room
+                is checked against Table D-1.
+                <span class="cite">1910.95(h); Appendices C, D and E</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Employer structure</dt>
+              <dd>
+                Units, departments and positions per employer. Renames are dated, so a report
+                shows the name in use on the day of the test.
+              </dd>
+            </div>
+            <div>
+              <dt>Clinics with several units</dt>
+              <dd>
+                Records are readable across the company, added from any unit, and changed only by
+                the unit that created them.
+              </dd>
+            </div>
+            <div>
+              <dt>English, Spanish and Portuguese</dt>
+              <dd>Three languages in the interface, with the same record underneath.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="who-it-is-for" class="section section-tint" aria-labelledby="who-title">
+        <div class="container">
+          <h2 id="who-title">Who it is for</h2>
+          <ul class="audience">
+            <li>
+              <h3>Occupational health clinics</h3>
+              <p>
+                You test for many employer clients. Each client has its own program, structure and
+                exposure groups, kept apart from the others.
+              </p>
+            </li>
+            <li>
+              <h3>Mobile audiometric testing providers</h3>
+              <p>
+                You test on site. The audiometer, its calibration and the test room go with every
+                record, and the queue of the day tells you who is next.
+              </p>
+            </li>
+            <li>
+              <h3>Employers with an in-house program</h3>
+              <p>
+                You need the due list, the notification to the employee and the OSHA 300 decision
+                in one place, with the dates.
+              </p>
+            </li>
+            <li>
+              <h3>Industrial hygienists</h3>
+              <p>
+                You define the exposure groups and the representative measurements that decide
+                who is in the program.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="security" class="section" aria-labelledby="security-title">
+        <div class="container">
+          <h2 id="security-title">Security and compliance, stated plainly</h2>
+          <p class="section-intro">
+            HCP Expert is designed to support the obligations of a covered entity or business
+            associate under HIPAA. We make no certification claim. What follows is what the
+            software does today.
+          </p>
+          <ul class="controls">
+            <li>
+              <h3>Rules from the official text</h3>
+              <p>
+                Normative tables, Appendix F included, are generated from the official eCFR text,
+                and the source is kept with its hash. Nothing normative is typed in by hand.
+              </p>
+            </li>
+            <li>
+              <h3>Two-factor sign-in for everyone</h3>
+              <p>
+                Every account needs a second factor besides the password: a passkey, a security
+                key or an authenticator app. There is no way to opt out, and SMS or e-mail codes
+                are not offered.
+              </p>
+            </li>
+            <li>
+              <h3>Append-only audit trail</h3>
+              <p>
+                Audit events are never updated or deleted. Each one is chained by hash to the one
+                before it, so tampering can be detected.
+              </p>
+            </li>
+            <li>
+              <h3>Access to health information is logged</h3>
+              <p>
+                Each access to protected health information is written to the audit trail with
+                the user, the record and the time.
+              </p>
+            </li>
+            <li>
+              <h3>No PHI sent to third parties</h3>
+              <p>
+                Outbound connections pass through a single gate that allows only listed
+                destinations. No protected health information leaves for third-party services.
+              </p>
+            </li>
+            <li>
+              <h3>Roles per organization, data per customer</h3>
+              <p>
+                Permissions are granted by role in each organization and checked on every
+                request. Data is isolated per customer at the database level.
+              </p>
+            </li>
+          </ul>
+          <p class="site-promise">
+            This website sets no cookies and loads no trackers, third-party scripts or external
+            fonts.
+          </p>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact" aria-labelledby="contact-title">
+        <div class="container contact-grid">
+          <div>
+            <h2 id="contact-title">See it with your own program</h2>
+            <p>
+              Tell us how many employers, workers and testing sites you have. We will write back
+              to arrange a demonstration with sample data.
+            </p>
+          </div>
+          <div class="contact-action">
+            <a
+              class="button button-contrast"
+              href="mailto:contact@hcpexpert.com?subject=HCP%20Expert%20demo%20request"
+              >Email contact@hcpexpert.com</a
+            >
+            <p>HLCS Systems LLC, United States.</p>
+          </div>
+        </div>
+      </section>
+</Base>

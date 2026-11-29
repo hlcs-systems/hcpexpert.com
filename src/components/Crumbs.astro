@@ -1,0 +1,16 @@
+---
+import { site } from '../site.config';
+
+interface Props {
+  /** The trail after "Home"; the last item is the page itself. */
+  items: { name: string; href: string }[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="crumbs" aria-label={site.strings.breadcrumb}>
+  <ol>
+    <li><a href="/">{site.strings.home}</a></li>
+    {items.map((c, i) => <li>{i === items.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>)}
+  </ol>
+</nav>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+---
+
+<Base title={`${site.strings.notFoundTitle} | ${site.brand}`} description={site.strings.notFoundText} source="404" noindex mainClass="notfound">
+  <div class="container">
+    <h1>{site.strings.notFoundTitle}</h1>
+    <p class="lede">{site.strings.notFoundText}</p>
+    <p><a class="button button-primary" href="/">{site.strings.notFoundAction}</a></p>
+  </div>
+</Base>

@@ -1,0 +1,29 @@
+---
+import { site } from '../site.config';
+import { trialLink } from '../lib/pages';
+
+interface Props {
+  source: string;
+  /** `contact` is the band of the home and contact pages; `trial` closes the guide pages. */
+  kind?: 'trial' | 'contact';
+  id?: string;
+}
+const { source, kind = 'trial', id } = Astro.props;
+const s = site.strings;
+const trial = kind === 'trial' && site.trialLive;
+const mail = `mailto:${site.contactEmail}?subject=${encodeURIComponent(`${site.brand} demo request`)}`;
+const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
+---
+
+<section id={id} class="section contact" aria-labelledby="cta-title">
+  <div class="container contact-grid">
+    <div>
+      <h2 id="cta-title">{trial ? s.ctaTitle : s.ctaContactTitle}</h2>
+      <p>{trial ? s.ctaText : s.ctaContactText}</p>
+    </div>
+    <div class="contact-action">
+      {trial ? <a class="button button-contrast" href={trialLink(source)}>{s.trial}</a> : <a class="button button-contrast" href={wa ?? mail}>{wa ? s.whatsappCta : s.emailCta}</a>}
+      {trial ? <p><a href={mail}>{s.demo}</a></p> : <p>{wa ? <a href={mail}>{site.contactEmail}</a> : `${site.legalName}, ${site.country}.`}</p>}
+    </div>
+  </div>
+</section>

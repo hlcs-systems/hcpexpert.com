@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { site } from '../../site.config';
+import { guideHref, guidePages } from '../../lib/pages';
+import { breadcrumbNode, webPageNode } from '../../lib/schema';
+
+const all = await guidePages();
+// Without a published page there is no guide to index: the address does not exist yet.
+if (all.length === 0) return new Response(null, { status: 404 });
+const themes = site.themes.map((t) => ({ ...t, items: all.filter((e) => e.data.theme === t.key) })).filter((t) => t.items.length > 0);
+const title = `${site.guideName} | ${site.brand}`;
+const trail = [{ name: site.guideName, href: site.guideBase }];
+const draft = all.every((e) => e.data.status !== 'approved');
+---
+
+<Base
+  title={title}
+  description={site.strings.guideIntro}
+  source="guide"
+  draft={draft}
+  mainClass="page guide-index"
+  schema={[webPageNode({ href: site.guideBase, title: site.guideName, description: site.strings.guideIntro, type: 'CollectionPage' }), breadcrumbNode([{ name: site.strings.home, href: '/' }, ...trail])]}
+>
+  <div class="container">
+    <Crumbs items={trail} />
+    <h1>{site.guideName}</h1>
+    <p class="lede">{site.strings.guideIntro}</p>
+    {themes.map((t) => (
+      <section class="guide-theme" aria-labelledby={`theme-${t.key}`}>
+        <h2 id={`theme-${t.key}`}>{t.label}</h2>
+        <ul class="guide-list">
+          {t.items.map((e) => (
+            <li>
+              <a href={guideHref(e)}>{e.data.h1}</a>
+              <p>{e.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <Cta source="guide" />
+</Base>

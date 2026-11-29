@@ -1,0 +1,21 @@
+---
+import { site } from '../site.config';
+import { guideHref, guidePages } from '../lib/pages';
+
+interface Props {
+  slugs: string[];
+}
+const { slugs } = Astro.props;
+const all = await guidePages();
+// A related page that is still a draft is left out of the published page, and comes back by itself.
+const items = slugs.map((s) => all.find((e) => e.id === s)).filter((e) => e !== undefined);
+---
+
+{items.length > 0 && (
+  <nav class="related" aria-labelledby="related-title">
+    <h2 id="related-title">{site.strings.related}</h2>
+    <ul>
+      {items.map((e) => <li><a href={guideHref(e)}>{e.data.h1}</a></li>)}
+    </ul>
+  </nav>
+)}

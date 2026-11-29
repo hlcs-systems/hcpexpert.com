@@ -834,3 +834,224 @@ figcaption {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------------------------------
+   The guide and the text pages (added on 2026-11-29 with the Astro mould).
+   ------------------------------------------------------------------------------------------ */
+
+.site-nav a[aria-current="page"] {
+  border-bottom-color: var(--primary);
+}
+
+.draft-banner {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-weight: 650;
+  background: var(--warn);
+  color: var(--surface);
+}
+
+.crumbs ol {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+  color: var(--border);
+}
+
+.crumbs a {
+  color: inherit;
+}
+
+.page.page-wide .container,
+.page.guide-index .container {
+  max-width: 68rem;
+}
+
+.page .lede {
+  font-size: 1.2rem;
+}
+
+/* The short answer: what a search engine quotes, and what a reader in a hurry needs. */
+.answer {
+  padding: 1rem 1.25rem;
+  background: var(--tint);
+  border-left: 3px solid var(--primary);
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: var(--text);
+}
+
+.prose h2 {
+  margin-top: 2.25rem;
+  font-size: 1.45rem;
+}
+
+.prose h3 {
+  margin-top: 1.5rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3rem;
+  margin: 0 0 1em;
+}
+
+.prose li {
+  margin-bottom: 0.4rem;
+}
+
+/* The sentence of the standard, word for word. */
+.prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--muted);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose blockquote cite,
+.prose blockquote em:last-child {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.prose code {
+  font-size: 0.92em;
+  padding: 0.1em 0.3em;
+  background: var(--tint);
+  border-radius: 0.25rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-scroll th,
+.table-scroll td {
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-scroll th {
+  background: var(--tint);
+  font-weight: 650;
+}
+
+.table-scroll tr:last-child td {
+  border-bottom: 0;
+}
+
+.sources,
+.related {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.sources h2,
+.related h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.sources-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.sources ul,
+.related ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sources li,
+.related li {
+  padding: 0.45rem 0;
+}
+
+.reviewed {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.reviewed p:last-child {
+  margin-bottom: 0;
+}
+
+.reviewed strong {
+  color: var(--text);
+}
+
+.guide-theme {
+  margin-top: 2.5rem;
+}
+
+.guide-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.guide-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 1rem 1.15rem;
+}
+
+.guide-list a {
+  font-weight: 650;
+}
+
+.guide-list p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* A screenshot inside a text page. */
+.prose figure {
+  margin: 1.5rem 0;
+}
+
+.contact-action a:not(.button) {
+  color: var(--band-muted);
+}

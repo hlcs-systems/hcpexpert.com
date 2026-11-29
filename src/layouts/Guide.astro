@@ -1,0 +1,53 @@
+---
+import Base from './Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Sources from '../components/Sources.astro';
+import Reviewed from '../components/Reviewed.astro';
+import Related from '../components/Related.astro';
+import Cta from '../components/Cta.astro';
+import { site } from '../site.config';
+import { guideHref, type GuideEntry } from '../lib/pages';
+import { articleNodes, breadcrumbNode, faqNode } from '../lib/schema';
+
+interface Props {
+  entry: GuideEntry;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const href = guideHref(entry);
+const trail = [
+  { name: site.guideName, href: site.guideBase },
+  { name: d.h1, href },
+];
+const schema = [
+  ...articleNodes({ href, title: d.h1, description: d.description, reviewed: d.reviewed }),
+  breadcrumbNode([{ name: site.strings.home, href: '/' }, ...trail]),
+  ...(d.faq.length > 0 ? [faqNode(d.faq)] : []),
+];
+---
+
+<Base title={`${d.title} | ${site.brand}`} description={d.description} source={`guide-${entry.id}`} schema={schema} draft={d.status !== 'approved'} mainClass="page guide">
+  <article class="container">
+    <Crumbs items={trail} />
+    <h1>{d.h1}</h1>
+    <p class="lede answer">{d.summary}</p>
+    <div class="prose">
+      <slot />
+      {d.faq.length > 0 && (
+        <section class="faq">
+          <h2>{site.strings.faqTitle}</h2>
+          {d.faq.map((f) => (
+            <>
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </>
+          ))}
+        </section>
+      )}
+    </div>
+    <Sources sources={d.sources} />
+    <Reviewed reviewed={d.reviewed} />
+    <Related slugs={d.related} />
+  </article>
+  <Cta source={`guide-${entry.id}`} />
+</Base>

@@ -1,0 +1,22 @@
+---
+import { site } from '../site.config';
+import { formatDate, routes } from '../lib/pages';
+
+interface Props {
+  reviewed: Date | null;
+}
+const { reviewed } = Astro.props;
+const r = site.reviewer;
+const hasPage = (await routes()).some((x) => x.href === r.href);
+---
+
+<aside class="reviewed">
+  {reviewed && (
+    <p>
+      <strong>{site.strings.reviewedBy}</strong>{' '}
+      {hasPage ? <a href={r.href}>{r.name}</a> : r.name}, {[r.role, ...r.ids].join(', ')}.{' '}
+      {site.strings.reviewedOn} <time datetime={reviewed.toISOString().slice(0, 10)}>{formatDate(reviewed)}</time>.
+    </p>
+  )}
+  <p>{site.strings.notAdvice}</p>
+</aside>

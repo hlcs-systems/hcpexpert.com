@@ -1,0 +1,14 @@
+{
+  "origin": "https://hcpexpert.com",
+  "guideBase": "/guide/",
+  "trialHost": "trial.hcpexpert.com",
+  "scriptPages": [],
+  "longDash": true,
+  "forbidden": [
+    { "key": "compliant", "pattern": "HIPAA[- ]compliant|OSHA[- ]compliant|fully compliant" },
+    { "key": "certified", "pattern": "HIPAA[- ]certified|OSHA[- ]certified|certified software" },
+    { "key": "diagnose", "pattern": "\\bdiagnos(es|e|ing)\\b" },
+    { "key": "guarantee", "pattern": "\\bguarantee[sd]?\\b" }
+  ],
+  "onlyInOpening": []
+}

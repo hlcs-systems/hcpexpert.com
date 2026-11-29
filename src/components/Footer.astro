@@ -1,0 +1,20 @@
+---
+import { site } from '../site.config';
+import { liveNav } from '../lib/pages';
+
+const nav = await liveNav(site.footer);
+const here = Astro.url.pathname;
+const hrefOf = (href: string) => (here === '/' && href.startsWith('/#') ? href.slice(1) : href);
+---
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <p>&copy; 2026 {site.legalName}. {site.strings.copyright}</p>
+    <nav aria-label={site.strings.footerNav}>
+      <ul>
+        {nav.map((item) => <li><a href={hrefOf(item.href)}>{item.label}</a></li>)}
+        <li><a href={site.signInUrl}>{site.strings.signIn}</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>

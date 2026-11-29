@@ -1,0 +1,21 @@
+---
+import { site } from '../site.config';
+
+interface Props {
+  sources: { label: string; cite?: string; url: string }[];
+}
+const { sources } = Astro.props;
+---
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">{site.strings.sources}</h2>
+  <p class="sources-note">{site.strings.sourcesNote}</p>
+  <ul>
+    {sources.map((s) => (
+      <li>
+        <a href={s.url} rel="noopener">{s.label}</a>
+        {s.cite && <span class="cite">{s.cite}</span>}
+      </li>
+    ))}
+  </ul>
+</section>

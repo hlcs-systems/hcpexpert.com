@@ -1,0 +1,21 @@
+{
+  "name": "hcpexpert.com",
+  "private": true,
+  "type": "module",
+  "version": "2.0.0",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "build:all": "SHOW_DRAFTS=1 astro build",
+    "preview": "astro preview --port 4321",
+    "check": "node scripts/check.mjs",
+    "check:quotes": "node scripts/check-quotes.mjs",
+    "approve": "node scripts/approve.mjs"
+  },
+  "dependencies": {
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "node-html-parser": "9.0.7"
+  }
+}

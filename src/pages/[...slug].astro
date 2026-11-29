@@ -1,0 +1,38 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Cta from '../components/Cta.astro';
+import { site } from '../site.config';
+import { pageHref, plainPages } from '../lib/pages';
+import { breadcrumbNode, webPageNode } from '../lib/schema';
+
+export async function getStaticPaths() {
+  return (await plainPages()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const href = pageHref(entry);
+const trail = [...d.crumbs, { name: d.h1, href }];
+const source = d.source ?? entry.id.replaceAll('/', '-');
+---
+
+<Base
+  title={`${d.title} | ${site.brand}`}
+  description={d.description}
+  source={source}
+  draft={d.status !== 'approved'}
+  mainClass={d.layout === 'wide' ? 'page page-wide' : 'page'}
+  schema={[webPageNode({ href, title: d.h1, description: d.description, type: d.schemaType }), breadcrumbNode([{ name: site.strings.home, href: '/' }, ...trail])]}
+>
+  <div class="container">
+    <Crumbs items={trail} />
+    <h1>{d.h1}</h1>
+    {d.lede && <p class="lede">{d.lede}</p>}
+    <div class="prose">
+      <Content />
+    </div>
+  </div>
+  <Cta source={source} kind={d.schemaType === 'ContactPage' ? 'contact' : 'trial'} />
+</Base>

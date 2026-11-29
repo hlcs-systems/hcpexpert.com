@@ -2,9 +2,10 @@
 
 Public site of **HCP Expert**, a product of HLCS Systems LLC.
 
-Static HTML and CSS, no build step, no JavaScript, no trackers, no cookies, no external fonts.
-Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`. Live since
-2026-10-18 (`privacy.html` is the privacy notice of the site).
+Static pages built with [Astro](https://astro.build) from Markdown and a shared mould: no
+JavaScript is sent to the browser (the calculation tools are the only exception), no trackers, no
+cookies, no external fonts. Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push
+to `main`: the workflow builds, runs `npm run check` on what was built, and publishes `dist/`.
 
 ## Rules of the site
 
@@ -14,27 +15,54 @@ Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main
 - No customer, testimonial or number that is not real. No price.
 - Images are **real screenshots of the system** with fictitious data ("Sample Worker", "SAMPLE
   Manufacturing"), produced by `pnpm --filter @hcp/e2e captures` in the product repository and
-  reduced to 1200 px (PNG + WebP, light and dark) — never drawings that contradict the product.
-  Each caption says so. The one remaining drawing (the four steps after a test) has no data.
+  reduced to 1200 px (PNG + WebP, light and dark). Each caption says so.
 - In English, "noise" or "sound pressure level".
-- Contrast AA. Contact: contact@hcpexpert.com.
+- **Every rule has its source.** A guide page quotes the sentence of the standard, names the
+  paragraph and links to the official text. The system suggests; the professional decides.
+- **Nothing is published without the review of the physician who signs the content.** A page is
+  built for production only with `status: approved` in its header.
+- No long dash in the text. Contrast AA. Contact: contact@hcpexpert.com.
 
-## Files
+## How it is organized
 
-| File                        | What it is                                                                 |
-| --------------------------- | -------------------------------------------------------------------------- |
-| `index.html`                | The home page. Figures are `<picture>` pairs from `shots/`                 |
-| `privacy.html`              | Privacy notice of the website (linked in every footer)                     |
-| `shots/`                    | Screenshots of the system, light and dark, PNG and WebP, 1200 px wide      |
-| `styles.css`                | The only stylesheet. Light and dark by `prefers-color-scheme`              |
-| `404.html`                  | Not-found page (`noindex`)                                                 |
-| `brand/og-image.html`       | Source of the social image (logo + the real audiogram screenshot)          |
-| `brand/og-image.png`        | Social image, 1200 x 630, rendered from the HTML                           |
-| `robots.txt`, `sitemap.xml` | Two URLs. Update `lastmod` when a page changes                             |
-| `docs/`                     | Notes for the owner (Portuguese). The workflow leaves them out of the site |
+| Path                         | What it is                                                                        |
+| ---------------------------- | --------------------------------------------------------------------------------- |
+| `src/site.config.ts`         | Everything that belongs to this site: brand, language, menu, the words of the mould |
+| `src/site.rules.json`        | What the built pages are checked against (forbidden words, the trial host)        |
+| `src/content/guide/*.md`     | The guide: one page per question, with `sources`, `quotes`, `status`              |
+| `src/content/pages/**/*.md`  | Product and company pages written as text                                         |
+| `src/pages/`                 | The home page, the privacy notice, the indexes, `robots.txt` and `sitemap.xml`    |
+| `src/layouts`, `src/components`, `src/lib`, `src/styles`, `scripts` | **The mould**, the same in `pcaexpert.com.br` |
+| `public/`                    | Brand, screenshots, favicons, `CNAME`                                             |
+| `brand-src/og-image.html`    | Source of the social image (1200 x 630), not published                            |
+| `legacy/`                    | The hand-written pages of 2026-11-22, kept to compare the text                    |
 
-This repository is public: what is in `docs/` is not served by the site, but it can be read on
-GitHub.
+## Commands
+
+```bash
+npm run dev            # preview with drafts, http://localhost:4321 (the list is at /revisao/)
+npm run build          # production: approved pages only
+npm run build:all      # review build: drafts included, marked and not indexable
+npm run check          # reads dist/ and refuses what the rules forbid
+npm run check:quotes   # every quoted sentence is looked up in the stored official texts
+npm run approve -- src/content/guide/<page>.md   # after the review: status, date and hash
+```
+
+`check:quotes` needs the official texts as plain text in `~/projetos/sites-fontes` (or
+`SOURCES_TEXT_DIR`); they are extracted from the sources kept in the product repository and are not
+part of this one. It runs on the writer's machine, before a page is offered for review.
+
+A page approved and edited afterwards fails `npm run check` until it is approved again.
+
+This repository is public: drafts are not pushed. Only approved pages reach `main`.
+
+## What changed on 2026-11-29: the Astro mould
+
+- The three hand-written pages moved into the mould with the same visible text (compared word by
+  word against `legacy/`). The menu gained "Guide", which appears when the first guide page is
+  approved. `/privacy` now lives at `/privacy/`; the old address is redirected by the host.
+- `sitemap.xml` and `robots.txt` are written by the build, from the pages that exist.
+- `brand/og-image.html`, the source of the social image, is no longer published as a page.
 
 ## What changed on 2026-11-22: the source of each trial sign-up
 
