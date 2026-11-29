@@ -10,7 +10,9 @@
     "preview": "astro preview --port 4321",
     "check": "node scripts/check.mjs",
     "check:quotes": "node scripts/check-quotes.mjs",
-    "approve": "node scripts/approve.mjs"
+    "approve": "node scripts/approve.mjs",
+    "verify": "npm run build && npm run check",
+    "verify:all": "npm run build:all && npm run check && npm run check:quotes"
   },
   "dependencies": {
     "astro": "5.18.2"
