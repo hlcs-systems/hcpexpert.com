@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { parse } from 'node-html-parser';
-import { bodyHash, frontValue, splitFrontmatter, walk } from './lib.mjs';
+import { frontValue, reviewHash, splitFrontmatter, walk } from './lib.mjs';
 
 const rules = JSON.parse(readFileSync('src/site.rules.json', 'utf8'));
 const DIST = 'dist';
@@ -60,15 +60,32 @@ for (const [url, root] of pages) {
     else if (s.getAttribute('src') && !sameOrigin(s.getAttribute('src'))) fail(url, `script from another origin: ${s.getAttribute('src')}`);
   }
 
-  // Nothing is loaded from another origin: no font, image, style or frame.
-  const loads = [
-    ...root.querySelectorAll('img, iframe, video, audio, embed').map((n) => n.getAttribute('src')),
-    ...root.querySelectorAll('source, img').flatMap((n) => (n.getAttribute('srcset') ?? '').split(',').map((x) => x.trim().split(' ')[0])),
-    ...root.querySelectorAll('link[rel="stylesheet"], link[rel="icon"], link[rel="apple-touch-icon"], link[rel="preload"]').map((n) => n.getAttribute('href')),
-  ].filter(Boolean);
+  // Nothing is loaded from another origin: no font, image, style, frame, form target or CSS import.
+  // Every attribute that makes a browser fetch or post is read, on every element, so a new tag
+  // cannot slip past a list of tag names.
+  const LOADING = ['src', 'data', 'poster', 'action', 'formaction', 'background', 'ping', 'manifest'];
+  const loads = [];
+  for (const el of root.querySelectorAll('*')) {
+    if (el.tagName === 'A') continue; // a link is followed by a person, not loaded by the page
+    for (const attr of LOADING) if (el.getAttribute(attr)) loads.push(el.getAttribute(attr));
+    for (const attr of ['srcset', 'imagesrcset']) for (const part of (el.getAttribute(attr) ?? '').split(',')) if (part.trim()) loads.push(part.trim().split(/\s+/)[0]);
+    if (el.getAttribute('srcdoc') !== undefined) fail(url, 'srcdoc on a frame');
+    if (el.tagName === 'LINK') {
+      const rel = el.getAttribute('rel') ?? '';
+      const href = el.getAttribute('href') ?? '';
+      // canonical and sitemap name an address of this site in full; everything else is fetched.
+      if (rel === 'canonical' || rel === 'sitemap' || rel === 'alternate') {
+        if (!href.startsWith(rules.origin + '/')) fail(url, `link rel="${rel}" to another origin: ${href}`);
+      } else loads.push(href);
+    }
+    const style = el.getAttribute('style');
+    if (style && /url\(|@import/i.test(style)) fail(url, `inline style that loads a resource: ${style.slice(0, 60)}`);
+    if (el.tagName === 'META' && (el.getAttribute('http-equiv') ?? '').toLowerCase() === 'refresh' && !rules.redirectPages?.includes(url)) fail(url, 'meta refresh on a page that is not a declared redirect');
+  }
+  for (const st of root.querySelectorAll('style')) if (/url\(\s*['"]?(https?:)?\/\/|@import/i.test(st.text)) fail(url, 'style block that loads from another origin');
   for (const src of loads) {
     if (!sameOrigin(src)) fail(url, `loads from another origin: ${src}`);
-    else if (!exists(src)) fail(url, `loads a file that does not exist: ${src}`);
+    else if (!exists(src.split('?')[0].split('#')[0])) fail(url, `loads a file that does not exist: ${src}`);
   }
   for (const img of root.querySelectorAll('img')) if (img.getAttribute('alt') === undefined) fail(url, 'image without alt');
 
@@ -84,20 +101,25 @@ for (const [url, root] of pages) {
       if (!exists(target) && !exists(target + '/')) fail(url, `link to ${href}, which is not built`);
       else if (!target.endsWith('/') && pages.has(target + '/') ) { /* the old address of a page: the host redirects it */ }
       if (hash && pages.has(target) && !pages.get(target).querySelector(`[id="${hash}"]`)) fail(url, `link to ${href}: the anchor does not exist`);
+    } else if (!/^(https:\/\/|mailto:|tel:)/.test(href)) {
+      // Only https, e-mail and telephone leave the site: no http, no javascript:, no data:, no "//host".
+      fail(url, `link with a scheme that is not allowed: ${href.slice(0, 80)}`);
     } else if (href.includes(rules.trialHost + '/trial') && !/[?&]src=site-[a-z0-9-]+/.test(href)) {
       fail(url, `trial link without ?src=site-…: ${href}`);
-    } else if (href.startsWith('http://')) fail(url, `link without https: ${href}`);
+    }
   }
 
-  // Words the site does not say. A sentence that must name one carries data-allow="<key>".
+  // Words the site does not say. A sentence that must name one (to say we do NOT claim it) carries
+  // data-allow="<key>": the exemption covers that element and that rule only, never the rest of the
+  // page, and never the title or the description.
   const body = visibleText(root);
-  const allowed = new Set(body.querySelectorAll('[data-allow]').map((n) => n.getAttribute('data-allow')));
   const text = body.text.replace(/\s+/g, ' ');
   const head = `${title} ${description}`;
   if (rules.longDash && /—| – /.test(text + head)) fail(url, 'long dash in the text');
   for (const f of rules.forbidden) {
-    if (allowed.has(f.key)) continue;
-    const m = new RegExp(f.pattern, f.flags ?? 'i').exec(text + ' ' + head);
+    const scoped = parse(body.toString());
+    for (const n of scoped.querySelectorAll(`[data-allow="${f.key}"]`)) n.remove();
+    const m = new RegExp(f.pattern, f.flags ?? 'i').exec(scoped.text.replace(/\s+/g, ' ') + ' ' + head);
     if (m) fail(url, `says "${m[0]}" (rule: ${f.key})`);
   }
   // Words that bring the search and are not the correct term: only in the title, the description,
@@ -106,7 +128,7 @@ for (const [url, root] of pages) {
     const rest = parse(body.toString());
     rest.querySelector('h1')?.remove();
     rest.querySelector('.lede')?.remove();
-    for (const n of rest.querySelectorAll('header, footer, nav, blockquote, .sources, [data-allow]')) n.remove();
+    for (const n of rest.querySelectorAll(`header, footer, nav, blockquote, .sources, [data-allow="${f.key}"]`)) n.remove();
     const m = new RegExp(f.pattern, f.flags ?? 'i').exec(rest.text);
     if (m) fail(url, `"${m[0]}" outside the title and the first paragraph (rule: ${f.key})`);
   }
@@ -119,6 +141,13 @@ for (const [url, root] of pages) {
   }
 }
 
+// The stylesheets the build wrote: no font or image from another origin, no import.
+for (const file of walk(DIST, '.css')) {
+  const css = readFileSync(file, 'utf8');
+  if (/@import/i.test(css)) fail(urlOf(file), '@import in a stylesheet');
+  for (const m of css.matchAll(/url\(\s*['"]?([^'")]+)/g)) if (!sameOrigin(m[1]) && !m[1].startsWith('data:image/svg+xml')) fail(urlOf(file), `stylesheet loads from another origin: ${m[1].slice(0, 60)}`);
+}
+
 // The sitemap lists exactly the pages a search engine may index.
 const sitemap = existsSync(join(DIST, 'sitemap.xml')) ? readFileSync(join(DIST, 'sitemap.xml'), 'utf8') : '';
 const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(rules.origin, '')));
@@ -129,7 +158,7 @@ for (const url of listed) if (!indexable.has(url)) fail(url, 'in the sitemap, bu
 for (const file of walk('src/content', '.md')) {
   const { front, body } = splitFrontmatter(readFileSync(file, 'utf8'));
   if (frontValue(front, 'status') !== 'approved') continue;
-  if (frontValue(front, 'approvedHash') !== bodyHash(body)) fail(file, 'approved, and the text changed after the approval: approve it again');
+  if (frontValue(front, 'approvedHash') !== reviewHash(front, body)) fail(file, 'approved, and the page (header or text) changed after the approval: approve it again');
   if (!frontValue(front, 'reviewed')) fail(file, 'approved without the review date');
 }
 
