@@ -59,6 +59,11 @@ export const site = {
     { label: 'Contact', href: '/contact/', fallback: '/#contact' },
     { label: 'Privacy', href: '/privacy/' },
   ] as NavItem[],
+  /** Pages written as `.astro` files, with the date each one last changed (the sitemap reads it). */
+  fixedRoutes: [
+    { href: '/', lastmod: '2026-11-29' },
+    { href: '/privacy/', lastmod: '2026-11-22' },
+  ],
   /** Themes of the guide, in the order of the index page. */
   themes: [
     { key: 'program', label: 'The program' },

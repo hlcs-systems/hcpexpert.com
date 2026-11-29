@@ -21,12 +21,6 @@ export async function plainPages(): Promise<PageEntry[]> {
 export const guideHref = (e: GuideEntry) => `${site.guideBase}${e.id}/`;
 export const pageHref = (e: PageEntry) => `/${e.id}/`;
 
-/** Pages written as `.astro` files, with the date each one last changed. */
-export const FIXED_ROUTES: { href: string; lastmod: string }[] = [
-  { href: '/', lastmod: '2026-11-29' },
-  { href: '/privacy/', lastmod: '2026-11-22' },
-];
-
 export interface Route {
   href: string;
   lastmod: string;
@@ -39,7 +33,8 @@ const day = (d: Date | null) => (d ?? new Date()).toISOString().slice(0, 10);
 export async function routes(): Promise<Route[]> {
   const guide = await guidePages();
   const plain = await plainPages();
-  const list: Route[] = FIXED_ROUTES.map((r) => ({ ...r, draft: false }));
+  // Pages written as `.astro` files are declared by the site, with the date each one last changed.
+  const list: Route[] = site.fixedRoutes.map((r) => ({ ...r, draft: false }));
   for (const p of plain) list.push({ href: pageHref(p), lastmod: day(p.data.reviewed), draft: p.data.status !== 'approved' });
   if (guide.length > 0) {
     const newest = guide.map((g) => day(g.data.reviewed)).sort().at(-1)!;
