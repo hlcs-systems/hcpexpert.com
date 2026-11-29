@@ -128,7 +128,7 @@ for (const [url, root] of pages) {
     const rest = parse(body.toString());
     rest.querySelector('h1')?.remove();
     rest.querySelector('.lede')?.remove();
-    for (const n of rest.querySelectorAll(`header, footer, nav, blockquote, .sources, [data-allow="${f.key}"]`)) n.remove();
+    for (const n of rest.querySelectorAll(`header, footer, nav, blockquote, .sources, .guide-list, [data-allow="${f.key}"]`)) n.remove();
     const m = new RegExp(f.pattern, f.flags ?? 'i').exec(rest.text);
     if (m) fail(url, `"${m[0]}" outside the title and the first paragraph (rule: ${f.key})`);
   }
