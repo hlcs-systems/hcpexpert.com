@@ -65,3 +65,9 @@ export async function liveNav(items: NavItem[]): Promise<{ label: string; href: 
 export const trialLink = (source: string) => `${site.trialUrl}?src=site-${source}`;
 
 export const formatDate = (d: Date) => new Intl.DateTimeFormat(site.lang, { ...site.dateFormat, timeZone: 'UTC' }).format(d);
+
+/** Where "request a demo" leads: WhatsApp when the site has a number, the e-mail program otherwise. */
+export function demoLink(): string {
+  if (site.whatsapp) return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.strings.demoMessage)}`;
+  return `mailto:${site.contactEmail}?subject=${encodeURIComponent(site.strings.demoMessage)}`;
+}

@@ -95,6 +95,7 @@ export const site = {
       'Tell us how many employers, workers and testing sites you have. We will write back to arrange a demonstration with sample data.',
     emailCta: 'Email contact@hcpexpert.com',
     whatsappCta: '',
+    demoMessage: 'HCP Expert demo request',
     faqTitle: 'Common questions',
     reviewTitle: 'Revisão das páginas',
     copyright: 'HCP Expert is a product of HLCS Systems LLC.',

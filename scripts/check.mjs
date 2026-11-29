@@ -97,7 +97,7 @@ for (const [url, root] of pages) {
   if (rules.longDash && /—| – /.test(text + head)) fail(url, 'long dash in the text');
   for (const f of rules.forbidden) {
     if (allowed.has(f.key)) continue;
-    const m = new RegExp(f.pattern, 'i').exec(text + ' ' + head);
+    const m = new RegExp(f.pattern, f.flags ?? 'i').exec(text + ' ' + head);
     if (m) fail(url, `says "${m[0]}" (rule: ${f.key})`);
   }
   // Words that bring the search and are not the correct term: only in the title, the description,
@@ -107,7 +107,7 @@ for (const [url, root] of pages) {
     rest.querySelector('h1')?.remove();
     rest.querySelector('.lede')?.remove();
     for (const n of rest.querySelectorAll('header, footer, nav, blockquote, .sources, [data-allow]')) n.remove();
-    const m = new RegExp(f.pattern, 'i').exec(rest.text);
+    const m = new RegExp(f.pattern, f.flags ?? 'i').exec(rest.text);
     if (m) fail(url, `"${m[0]}" outside the title and the first paragraph (rule: ${f.key})`);
   }
 

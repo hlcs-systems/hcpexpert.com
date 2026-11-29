@@ -56,6 +56,7 @@ const hidden = noindex || draft;
     <meta name="twitter:image" content={abs(site.ogImage)} />
     <meta name="twitter:image:alt" content={site.ogImageAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">{site.strings.skip}</a>

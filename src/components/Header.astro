@@ -1,6 +1,6 @@
 ---
 import { site } from '../site.config';
-import { liveNav, trialLink } from '../lib/pages';
+import { demoLink, liveNav, trialLink } from '../lib/pages';
 
 interface Props {
   source: string;
@@ -31,7 +31,7 @@ const current = (href: string) => !href.includes('#') && href !== '/' && here.st
     {site.trialLive ? (
       <a class="button button-primary header-cta" href={trialLink(source)}>{site.strings.trial}</a>
     ) : (
-      <a class="button button-primary header-cta" href={hrefOf(nav.find((n) => n.href.includes('contact') || n.href.includes('contato'))?.href ?? '/')}>{site.strings.demo}</a>
+      <a class="button button-primary header-cta" href={demoLink()}>{site.strings.demo}</a>
     )}
   </div>
 </header>

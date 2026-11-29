@@ -1,6 +1,6 @@
 ---
 import { site } from '../site.config';
-import { trialLink } from '../lib/pages';
+import { demoLink, trialLink } from '../lib/pages';
 
 interface Props {
   source: string;
@@ -11,8 +11,7 @@ interface Props {
 const { source, kind = 'trial', id } = Astro.props;
 const s = site.strings;
 const trial = kind === 'trial' && site.trialLive;
-const mail = `mailto:${site.contactEmail}?subject=${encodeURIComponent(`${site.brand} demo request`)}`;
-const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
+const mail = `mailto:${site.contactEmail}?subject=${encodeURIComponent(s.demoMessage)}`;
 ---
 
 <section id={id} class="section contact" aria-labelledby="cta-title">
@@ -22,8 +21,8 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
       <p>{trial ? s.ctaText : s.ctaContactText}</p>
     </div>
     <div class="contact-action">
-      {trial ? <a class="button button-contrast" href={trialLink(source)}>{s.trial}</a> : <a class="button button-contrast" href={wa ?? mail}>{wa ? s.whatsappCta : s.emailCta}</a>}
-      {trial ? <p><a href={mail}>{s.demo}</a></p> : <p>{wa ? <a href={mail}>{site.contactEmail}</a> : `${site.legalName}, ${site.country}.`}</p>}
+      {trial ? <a class="button button-contrast" href={trialLink(source)}>{s.trial}</a> : <a class="button button-contrast" href={demoLink()}>{site.whatsapp ? s.whatsappCta : s.emailCta}</a>}
+      {trial ? <p><a href={demoLink()}>{s.demo}</a></p> : <p>{site.whatsapp ? <a href={mail}>{site.contactEmail}</a> : `${site.legalName}, ${site.country}.`}</p>}
     </div>
   </div>
 </section>
