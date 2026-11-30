@@ -37,6 +37,9 @@ faq:
     a: "The acoustic check of Appendix E measures the output of each earphone with a sound level meter and a coupler and checks the linearity of the attenuator at 1000 Hz. The exhaustive calibration follows the sections of ANSI S3.6-1969 listed in paragraph (h)(5)(iii)."
   - q: "Which calibration date goes on the audiogram?"
     a: "Paragraph (m)(2)(ii)(D) asks the audiometric test record to include the date of the last acoustic or exhaustive calibration of the audiometer."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 895534496717a460b2deea4c6cdb55e17d6e01c77bc6445d75aa179aea709811
 ---
 
 A shift of 10 dB in an employee's thresholds and a drift of 10 dB in the audiometer look the same on an audiogram. Paragraph (h)(5) of 29 CFR 1910.95 sets three levels of checking for the audiometer, and the first two have a number that sends the instrument to the next level. The summary table of the three is in [audiometric testing requirements](/guide/audiometric-testing-requirements/). This page goes into each one.

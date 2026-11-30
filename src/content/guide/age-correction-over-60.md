@@ -35,6 +35,9 @@ faq:
     a: "The last one. Tables F-1 and F-2 have one row for each year of age up to 59 and a final row labeled 60 or older. An audiogram taken at 67 uses the same values as one taken at 60."
   - q: "Can a program use Appendix F up to age 60 and another table after that?"
     a: "OSHA's letter of February 9, 2024 says a hybrid table that uses values from the OSHA data set and NHANES data for anyone over 60 is impermissible, because all the values of a table should be calculated from one dataset."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 7567c4b03bf50c6c3516b80213cc9f3b5f91cde0aa633fdf9b0b2df23579b973
 ---
 
 An employee can stay in a hearing conservation program well past the age of 60, and the age correction tables of the noise standard end there. This page shows what the last row of the tables does to the calculation and what OSHA wrote about the subject in 2024. The calculation itself is explained in [age correction by Appendix F](/guide/age-correction/).

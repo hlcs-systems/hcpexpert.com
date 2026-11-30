@@ -12,6 +12,9 @@ sources:
   - label: "NIOSH, Criteria for a Recommended Standard: Occupational Noise Exposure, Revised Criteria 1998 (Publication 98-126)"
     cite: "Foreword; Chapter 1, Sections 1.1 through 1.10; Chapter 5, Section 5.10; Chapter 6"
     url: "https://www.cdc.gov/niosh/docs/98-126/"
+  - label: "NIOSH, Science Policy Update: Individual Fit-Testing Recommendation for Hearing Protection Devices (Publication No. 2025-104, January 2025)"
+    cite: "Recommendation and Background"
+    url: "https://www.cdc.gov/niosh/docs/2025-104/pdfs/2025-104.pdf"
   - label: "OSHA, Hearing Protector Fit Testing, Safety and Health Information Bulletin 02-17-2026"
     cite: "Regulations and Guidance, footnote 3"
     url: "https://www.osha.gov/sites/default/files/publications/HEARING_PROTECTOR_FIT_TESTING_SHIB.pdf"
@@ -30,6 +33,10 @@ quotes:
     text: "In contrast with the 1972 criterion, the new NIOSH criterion no longer recommends age correction on individual audiograms."
   - source: niosh-98-126
     text: "NIOSH recommends derating by subtracting from the NRR 25%, 50%, and 70% for earmuffs, formable earplugs, and all other earplugs, respectively."
+  - source: niosh-2025-104
+    text: "NIOSH recommends employers use individual, quantitative fit testing to evaluate the attenuation received by workers from their hearing protection devices."
+  - source: niosh-2025-104
+    text: "Therefore, NIOSH recommends individual, quantitative fit testing of hearing protection in lieu of the derating scheme."
   - source: osha-shib-fit-testing-2026
     text: "These 2025 NIOSH recommendations supersede the HPD derating guidance in Chapter 1 (Section 1.5) and Chapter 6 of the NIOSH 1998 Criteria for a Recommended Standard"
 related:
@@ -46,6 +53,9 @@ faq:
     a: "The words exchange rate are not in 29 CFR 1910.95, but Table G-16 halves the permitted duration for each 5 dBA: 8 hours at 90, 4 hours at 95, 2 hours at 100. NIOSH describes this as the 5-dB exchange rate and recommends 3 dB instead."
   - q: "Can a program use the NIOSH 15 dB shift instead of the OSHA standard threshold shift?"
     a: "A program may look at both, but the duties of 29 CFR 1910.95(g)(8) and the recording rule of 29 CFR 1904.10 are tied to the standard threshold shift as OSHA defines it. The NIOSH criterion is a recommendation that some programs add as an earlier signal."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 5237ab9f404fbc2495e293f83f6b3e0999b2bcb142bd7dec768ce51ea981ec12
 ---
 
 Two federal documents are quoted whenever occupational noise comes up, and they do not have the same weight. 29 CFR 1910.95 is the OSHA rule that an employer in general industry has to follow. NIOSH publication 98-126, the 1998 revised criteria, is a recommendation written for regulators. This page puts the two side by side, with the paragraph or the section for each number.
@@ -134,11 +144,27 @@ In 1998 NIOSH proposed one:
 >
 > *NIOSH 98-126, Foreword; the same percentages are in Section 1.5*
 
-That recommendation is no longer the current one. OSHA's 2026 bulletin on fit testing reports that NIOSH updated its recommendations in 2025 to include individual quantitative fit testing instead of NRR derating, and says in a footnote:
+That recommendation is no longer the current one. In January 2025 NIOSH published a two-page science policy update, Publication No. 2025-104, which presents itself as an update to the 1998 criteria document. Its recommendation reads:
+
+> NIOSH recommends employers use individual, quantitative fit testing to evaluate the attenuation received by workers from their hearing protection devices.
+>
+> *NIOSH Publication No. 2025-104, Recommendation*
+
+The update explains that commercially available fit-test systems did not exist in 1998, which is why the criteria document recommended derating the labeled rating, and that such systems are available now. It concludes:
+
+> Therefore, NIOSH recommends individual, quantitative fit testing of hearing protection in lieu of the derating scheme.
+>
+> *NIOSH Publication No. 2025-104, Background*
+
+A fit test gives a Personal Attenuation Rating (PAR) for one worker wearing one specific protector. The update says NIOSH does not favor any particular fit-testing method, and that systems that compute a PAR by the most current ASA/ANSI standards meet the recommendation.
+
+OSHA's 2026 bulletin on fit testing reads the update the same way, in a footnote:
 
 > These 2025 NIOSH recommendations supersede the HPD derating guidance in Chapter 1 (Section 1.5) and Chapter 6 of the NIOSH 1998 Criteria for a Recommended Standard
 >
 > *OSHA SHIB 02-17-2026, footnote 3*
+
+Like the 1998 text, the 2025 update is a recommendation. Appendix B of 1910.95 is unchanged, and the same OSHA bulletin says that a PAR cannot be substituted for the NRR when selecting the hearing protectors to make available to workers. More on this is on the page about [hearing protector fit testing](/guide/hearing-protector-fit-testing/).
 
 ## What the two documents do not say
 
@@ -146,7 +172,7 @@ That recommendation is no longer the current one. OSHA's 2026 bulletin on fit te
 - **Appendix B has no 50 percent derating.** NIOSH 98-126 states that OSHA instructed its compliance officers in 1983 to derate the NRR by 50 percent when enforcing the engineering control provision (Chapter 6). That instruction is not in the text of the standard, and this page did not read it at its source.
 - **NIOSH 98-126 does not change what is recordable.** The OSHA 300 Log follows 29 CFR 1904.10, which uses the OSHA standard threshold shift.
 - **The copy of NIOSH 98-126 read for this page is not consistent on one number.** The Foreword and Section 1.5 say 70 percent for "all other earplugs"; the list in Chapter 6 of the same copy reads 75 percent.
-- **This page did not read the 2025 NIOSH update itself.** It is cited here only through OSHA's bulletin.
+- **The 2025 NIOSH update gives no number.** It recommends individual fit testing in place of the derating scheme. It does not set a minimum Personal Attenuation Rating and does not say how often a worker is to be fit tested.
 
 ## What HCP Expert does with this
 

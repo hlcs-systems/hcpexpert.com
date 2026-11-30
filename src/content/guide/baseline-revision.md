@@ -55,6 +55,9 @@ faq:
     a: "The standard gives no number of tests and no period of time. OSHA's letter of interpretation of June 4, 1986 says the agency uses the term to mean a standard threshold shift that is subsequently confirmed by another audiogram."
   - q: "If only one ear has a persistent shift, is the baseline of both ears revised?"
     a: "OSHA's letter of interpretation of May 8, 2003 says the baseline is revised for each ear separately: a persistent shift in only one ear may be revised for only that ear, and the baseline of the other ear may not be revised. The text of the standard itself does not address the question."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 06ae840ac02b4572a4ee02d8c797101b8d409a736392ce9263a3722ca50e7545
 ---
 
 Every annual audiogram is compared with the baseline audiogram, and a [standard threshold shift](/guide/standard-threshold-shift/) is a change measured from it. If the baseline never moved, an employee whose hearing changed once and then stayed stable would show the same shift at every test for the rest of the job. Paragraph (g)(9) of 29 CFR 1910.95 is the way out: it lets a professional replace the baseline with a later audiogram.

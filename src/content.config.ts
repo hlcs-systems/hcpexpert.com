@@ -31,6 +31,8 @@ const guide = defineCollection({
     related: z.array(z.string()).default([]),
     /** Question and answer pairs, when the subject has real questions; they become FAQ data. */
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    /** Rules of the check this page is exempt from in its body, when the word IS the subject of the page. */
+    allow: z.array(z.string()).default([]),
   }),
 });
 

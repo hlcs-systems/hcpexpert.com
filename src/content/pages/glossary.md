@@ -6,7 +6,9 @@ lede: "The terms used in an OSHA hearing conservation program, in alphabetical o
 layout: prose
 schemaType: WebPage
 crumbs: []
-status: draft
+status: approved
+reviewed: 2026-11-29
+approvedHash: 9b38f8334fee809122fae07675670792bd9c2fc25923ba70c22c862e4d0eb187
 ---
 
 Unless another source is named, the paragraphs cited are from 29 CFR 1910.95, the OSHA occupational noise standard, and from 29 CFR 1904.10 and 1904.29, the recordkeeping rules. Appendix I of 1910.95 is the standard's own list of definitions. Terms that the standard does not use are marked as such.

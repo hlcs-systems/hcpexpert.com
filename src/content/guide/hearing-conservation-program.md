@@ -30,6 +30,9 @@ faq:
     a: "No. Under 1910.95(c)(1) the exposure that decides whether the program applies is computed without regard to any attenuation provided by personal protective equipment. The protector is one of the elements of the program, not a way out of it."
   - q: "Is the hearing conservation program the same thing as the 90 dBA limit?"
     a: "No. Paragraphs (a) and (b) of 1910.95 deal with exposures above Table G-16, which lists 90 dBA for an 8-hour day, and call for administrative or engineering controls. The hearing conservation program of paragraphs (c) through (o) starts at a lower exposure, an 8-hour time-weighted average of 85 dBA."
+status: approved
+reviewed: 2026-11-29
+approvedHash: b9950a5005baa6e20c2bcbf5e63737fc9f3b74f28865297945480b2053a4a50b
 ---
 
 The OSHA occupational noise standard, 29 CFR 1910.95, has two parts that are easy to mix up. Paragraphs (a) and (b) deal with exposures above Table G-16, which lists 90 dBA for an 8-hour day, and call for feasible administrative or engineering controls. Paragraphs (c) through (o) describe the hearing conservation program, which starts at a lower exposure. This page is a map of that second part.

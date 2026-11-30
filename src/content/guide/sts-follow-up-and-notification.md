@@ -29,6 +29,9 @@ faq:
     a: "The exception for a physician's determination is written in paragraph (g)(8)(ii) of 1910.95 and opens the list of steps of that paragraph. Paragraph (g)(8)(i), which sets the written notice within 21 days, has no such clause."
   - q: "Does OSHA say what the notice has to contain?"
     a: "Only that the employee is informed of 'this fact', the standard threshold shift, in writing. The standard gives no model, no list of contents and no rule about how the notice is delivered."
+status: approved
+reviewed: 2026-11-29
+approvedHash: fa2e76406b0a9938a4742548e82238a027d2879fdeb7b4b956dea504cb113d31
 ---
 
 A [standard threshold shift](/guide/standard-threshold-shift/) is a calculation. What gives it weight is paragraph (g)(8) of 29 CFR 1910.95, headed "Follow-up procedures", which says what happens to the employee once the shift is found: a written notice with a deadline, steps about hearing protectors and referral, and a way back when later tests show that the shift did not last.

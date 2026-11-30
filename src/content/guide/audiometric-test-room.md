@@ -33,6 +33,9 @@ faq:
     a: "The standard says 'room'. Paragraph (h)(4) and Appendix D ask for a room whose background sound pressure levels do not exceed Table D-1. They do not say how the room reaches those levels."
   - q: "Is the limit in dBA?"
     a: "No. Table D-1 gives sound pressure levels in dB for five octave bands, centered at 500, 1000, 2000, 4000 and 8000 Hz. Each band is compared with its own limit."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 6f8c237703a2ad7795594c15ff8738bec7ed7dd4e62ce9bf565cdcf29f59688b
 ---
 
 A threshold test asks the employee to hear the faintest tone they can, and background noise in the room can cover that tone. The result would look like a worse threshold than the real one. The noise standard deals with this in one sentence of paragraph (h) and one short appendix.

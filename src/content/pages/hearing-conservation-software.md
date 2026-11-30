@@ -5,7 +5,9 @@ h1: "Hearing conservation software, in the order of the work"
 lede: "HCP Expert keeps an OSHA hearing conservation program in one record, from the exposure groups of each employer to the OSHA 300 decision. This page follows the work in the order it happens."
 layout: wide
 schemaType: WebPage
-status: draft
+status: approved
+reviewed: 2026-11-29
+approvedHash: 3056f8fd6f565d29e3c385a0f6ec580e0142685423c4d1e2370d02f02d6867ce
 ---
 
 <p class="section-intro">HCP Expert calculates, compares, flags and suggests, with the sentence of 29 CFR 1910.95 or 29 CFR 1904.10 next to each result. The professional who supervises the program decides.</p>

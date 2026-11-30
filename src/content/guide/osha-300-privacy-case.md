@@ -49,6 +49,9 @@ faq:
     a: "The rule gives no such option. Paragraph (b)(8) of 1904.29 says the list of privacy concern cases is complete, and item (vi) depends on a voluntary request of the employee."
   - q: "Is a privacy case still a recorded case?"
     a: "Yes. Paragraph (b)(6) of 1904.29 changes what is written in the space for the name. The case stays on the Log with its case number, and the employer keeps a separate, confidential list of case numbers and names."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 0a912125f62a7d13e8461f4275162a477c78d45c80a14dd563c44b0abe5bbca1
 ---
 
 A recordable hearing loss case goes on the OSHA 300 Log with the name of the employee, and the Log is a document other people in the workplace can ask to see. The recordkeeping rule has a narrow way to keep a name off the Log, called the privacy concern case. For hearing loss it depends on a request by the employee. The criteria that make a case recordable are in [hearing loss on the OSHA 300 Log](/guide/osha-300-hearing-loss/).

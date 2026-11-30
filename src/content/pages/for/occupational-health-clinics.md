@@ -6,7 +6,9 @@ lede: "A clinic that tests for many employers runs many hearing conservation pro
 layout: prose
 crumbs: []
 schemaType: WebPage
-status: draft
+status: approved
+reviewed: 2026-11-29
+approvedHash: 0959fc55893e47dd030aa7b5d5f774eb2899f99bc57c3bf0de6a36e70b9de333
 ---
 
 Under 29 CFR 1910.95 the employer administers the hearing conservation program. The clinic performs the audiometric tests, compares each one with the baseline audiogram, and tells the employer what follows. Doing that for dozens of employers means keeping track of whose program, whose dates and whose workers are on the screen.

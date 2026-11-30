@@ -8,7 +8,9 @@ crumbs:
   - name: "About"
     href: "/about/"
 schemaType: ProfilePage
-status: draft
+status: approved
+reviewed: 2026-11-29
+approvedHash: a4ca446dbf69d0d3d881aba077cb0120f3cad349eaf3b2f353a891e522134fa6
 ---
 
 Hugo Leite (in full, Hugo Fraga Barbosa Leite) is a physician and otolaryngologist. He founded HLCS Systems LLC, the company that makes HCP Expert, and he reviews the content of this site before it is published.
@@ -22,13 +24,13 @@ Hugo Leite (in full, Hugo Fraga Barbosa Leite) is a physician and otolaryngologi
 
 ## Teaching
 
-He was a faculty member at UNIRIO's School of Medicine and Surgery, where he taught otorhinolaryngology after passing a public competitive examination for the position. He later left the faculty to work on the supervision and development of PCA Expert, a Brazilian system for the prevention of hearing loss and the management of occupational risks in companies.
+He was a faculty member at UNIRIO's School of Medicine and Surgery, where he taught otorhinolaryngology after passing a public competitive examination for the position. He later left the faculty to take on other professional challenges and to dedicate himself to his private medical practice.
 
 ## License
 
 He is licensed to practice medicine in Brazil. He is not licensed in the United States. The pages of this site explain the United States regulation and quote it from the official source. They are not legal or medical advice.
 
-His Brazilian registrations are CRM-RJ 52-83883-7, with the Regional Council of Medicine of the State of Rio de Janeiro, and RQE 18042, his specialist registration number.
+His Brazilian registrations are CRM-RJ 52-83883-7, with the Regional Council of Medicine of the State of Rio de Janeiro, and RQE 18042, his specialist registration in otorhinolaryngology.
 
 ## Practice in Brazil
 
@@ -38,7 +40,7 @@ He is a member of the Brazilian Association of Otorhinolaryngology and Cervicofa
 
 ## Publication
 
-He is the co-author, with Jorge Leite, MD, of the book *Audição & Trabalho: aspectos clínicos, ocupacionais e médico-periciais*, 1st edition, Rio de Janeiro, Thieme Revinter. ISBN 978-65-5572-446-2 (print) and 978-65-5572-447-9 (e-book). The title means "Hearing and Work: clinical, occupational and medico-legal aspects". The book is in Portuguese. The publisher lists it on [its Brazilian site](https://thieme.com.br/produto/audicao-trabalho-aspectos-clinicos-ocupacionais-e-medico-periciais-2/).
+He is the co-author, with Jorge Leite, MD, of the book *Audição & Trabalho: aspectos clínicos, ocupacionais e médico-periciais*, 1st edition, Rio de Janeiro, Thieme Revinter, 2026. ISBN 978-65-5572-446-2 (print) and 978-65-5572-447-9 (e-book). The title means "Hearing and Work: clinical, occupational and medico-legal aspects". The book is in Portuguese. The publisher lists it on [its Brazilian site](https://thieme.com.br/produto/audicao-trabalho-aspectos-clinicos-ocupacionais-e-medico-periciais-2/).
 
 The book is not a source for the rules explained on this site. Those come from the United States regulation.
 

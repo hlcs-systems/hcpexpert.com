@@ -32,6 +32,9 @@ faq:
     a: "No. Paragraph (g)(10)(ii) of 1910.95 says allowance may be made for the contribution of aging, and Appendix F is headed as non-mandatory. The appendix adds that an employer who chooses to adjust the audiogram follows the procedure it describes."
   - q: "Does the age correction lower the 25 dB hearing level used for the OSHA 300 Log?"
     a: "No. Under 29 CFR 1904.10(b)(3) the age adjustment may be used when determining whether a standard threshold shift has occurred, and may not be used when determining whether the total hearing level is 25 dB or more above audiometric zero."
+status: approved
+reviewed: 2026-11-29
+approvedHash: c046b9759cc31e0d5371d45bcce4cbf7e5df20d635adf539622bfe10a6ef3048
 ---
 
 Hearing thresholds rise with age, with or without noise. When an annual audiogram is compared with a baseline taken years earlier, part of the change may come from the years that passed. OSHA lets a program make an allowance for that part when it decides whether a [standard threshold shift](/guide/standard-threshold-shift/) has occurred. This page shows how the allowance is calculated.

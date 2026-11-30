@@ -37,6 +37,9 @@ faq:
     a: "The standard sets no interval. Paragraph (d)(3) asks for monitoring to be repeated whenever a change in production, process, equipment or controls increases noise exposures so that additional employees may be exposed at or above the action level or the hearing protectors in use may no longer attenuate enough."
   - q: "Does a longer shift change the result?"
     a: "It changes the dose. In Appendix A the dose is 100 times C over T, where C is the total length of the work day in hours. Twelve hours at a constant 85 dBA give a dose of 75 percent, which Table A-1 converts to a TWA of 87.9 dB."
+status: approved
+reviewed: 2026-11-29
+approvedHash: a3ccd643a684654fc67b60d2f3fad25d09ec36e9e98b399e75e509d84c6a0a3a
 ---
 
 Everything in the hearing conservation program of 29 CFR 1910.95 hangs on one number: the exposure of the employee compared with the action level. This page is about that number, how the standard computes it, and the monitoring that produces it. What the program contains once the action level is reached is in [the program overview](/guide/hearing-conservation-program/).

@@ -32,6 +32,9 @@ faq:
     a: "It is not in the list. Paragraph (h)(1) of 1910.95 sets 500, 1000, 2000, 3000, 4000 and 6000 Hz as a minimum. The words 'as a minimum' leave room for other frequencies, and the standard does not require them."
   - q: "Does the 14-hour quiet period apply to the annual audiogram?"
     a: "The standard states it for the baseline audiogram, in paragraph (g)(5)(iii). Paragraph (g)(6), on the annual audiogram, has no equivalent sentence."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 38e70eaa937b13ea588ba46b5a10db2fe41be154b795546f2a4b24402384c2d3
 ---
 
 Paragraph (h) of 29 CFR 1910.95 and three mandatory appendices say what an audiogram has to be for the hearing conservation program: which frequencies, with which instrument, in which room and after which checks. Paragraph (g)(3) says who may perform it. This page follows that order.

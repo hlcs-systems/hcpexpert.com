@@ -9,7 +9,8 @@ if (files.length === 0) {
   console.error('usage: npm run approve -- <file.md> [...]');
   process.exit(2);
 }
-const today = new Date().toISOString().slice(0, 10);
+// The date of the owner's day, not of UTC: an approval late in the evening must not carry tomorrow's date.
+const today = new Date().toLocaleDateString('en-CA');
 for (const file of files) {
   const { front, body } = splitFrontmatter(readFileSync(file, 'utf8'));
   const kept = reviewedFront(front);

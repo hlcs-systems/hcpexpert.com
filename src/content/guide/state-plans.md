@@ -57,6 +57,9 @@ faq:
     a: "It depends on the state. Michigan and Minnesota adopt the federal noise standard by reference. Oregon adopts it and leaves out several paragraphs, the age correction among them. California and Washington have their own text. The rule to read is the state's, at the address given by the state agency."
   - q: "Can an Oregon program apply the Appendix F age correction?"
     a: "The Oregon OSHA copy of the noise standard says that 1910.95(g)(10)(ii) and Appendix F were not adopted and that no allowance may be made for presbycusis. The copy read for this page is marked AO 7-2013; the current text is at Oregon OSHA."
+status: approved
+reviewed: 2026-11-29
+approvedHash: a8d97234e46c272454e06237dbae717fb987188a5c7ccb096da40b4727b0999a
 ---
 
 Federal OSHA does not enforce its standards everywhere. Where a state runs an OSHA-approved State Plan that covers private employers, the state agency enforces the state's own rules, and the noise rule an employer follows may not be word for word 29 CFR 1910.95. This page says which states those are, where five of them keep their noise rule, and what was read in each text on November 29, 2026.

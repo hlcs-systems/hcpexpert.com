@@ -43,6 +43,9 @@ faq:
     a: "No. Paragraph (b)(3) of 1904.10 allows the age adjustment of Appendix F when determining whether a standard threshold shift has occurred, and says it may not be used when determining whether the total hearing level is 25 dB or more above audiometric zero."
   - q: "What if the shift is in one ear and the 25 dB level in the other?"
     a: "The rule asks for both in the same ear. Paragraph (a) of 1904.10 says the 25 dB hearing level is 'in the same ear(s) as the STS'."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 1ce9f05eaf285c147d3087f0aa7bb796653b5ef9d42ac97d0aba372ef9b89eb9
 ---
 
 The noise standard and the recordkeeping rule use the same audiogram for different purposes. Under 29 CFR 1910.95, a [standard threshold shift](/guide/standard-threshold-shift/) starts the follow-up with the employee. Under 29 CFR 1904.10, the question is whether the case goes on the OSHA 300 Log, and the answer needs more than the shift.

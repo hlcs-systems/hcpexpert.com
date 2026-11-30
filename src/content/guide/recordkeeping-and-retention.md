@@ -42,6 +42,9 @@ faq:
     a: "No. Paragraph (m) lists exposure measurements and audiometric test records, with the measurements of the test room. It does not list training records, records of hearing protectors issued or copies of the written notice of a standard threshold shift."
   - q: "Who can ask for the records?"
     a: "Under paragraph (m)(4): employees, former employees, representatives designated by the individual employee, and the Assistant Secretary of Labor for Occupational Safety and Health."
+status: approved
+reviewed: 2026-11-29
+approvedHash: e7d3a588d9065665150e23c75b85c4ab3d4e530d2233ed7474d4a07df4b23fbd
 ---
 
 The noise standard is short on paperwork. Paragraph (m) of 29 CFR 1910.95 names two sets of records, says what one of them contains, and gives a retention period for each. The questions that come up in practice are mostly about what the paragraph leaves out, so this page lists both.

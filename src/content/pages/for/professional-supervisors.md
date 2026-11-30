@@ -6,7 +6,9 @@ lede: "The audiologist, otolaryngologist or physician who supervises an audiomet
 layout: prose
 crumbs: []
 schemaType: WebPage
-status: draft
+status: approved
+reviewed: 2026-11-29
+approvedHash: e01d8e8609037eb286aaa27b2f0baa9f15800b269bde77d536c8be01a0a0f1fc
 ---
 
 The trade calls this person the professional supervisor. The standard does not use that title: it names the audiologist, otolaryngologist or physician, in three places.

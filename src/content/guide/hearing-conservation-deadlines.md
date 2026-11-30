@@ -40,6 +40,9 @@ faq:
     a: "The noise standard does not say. Paragraphs (g)(7)(ii) and (g)(8)(i) of 1910.95 say 'within 30 days' and 'within 21 days' with no qualifier. The recordkeeping rule is explicit: 1904.10(b)(4) and 1904.29(b)(3) say seven calendar days."
   - q: "How often does the audiometric test room have to be measured?"
     a: "The standard sets no interval. Paragraph (h)(4) and Appendix D set the maximum background sound pressure levels of the room, and paragraph (m)(2)(ii)(F) asks for accurate records of the measurements, but no paragraph says how often the room is measured again."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 261b16879d643ff4e5694e8b9d7ef3650bd735e4fb8cacb1e002309c90b09e7b
 ---
 
 The hearing conservation program of 29 CFR 1910.95 runs on a small number of clocks. Some start with the employee (the first exposure, the last audiogram), some with a finding (a standard threshold shift), and some with the equipment. This page puts them side by side, each with the paragraph that sets it, and says where the standard sets no date at all.

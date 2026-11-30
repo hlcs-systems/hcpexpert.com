@@ -35,6 +35,9 @@ faq:
     a: "Under OSHA, yes. Paragraph (g)(5)(iii) says that hearing protectors may be used as a substitute for the 14 hours without exposure to workplace noise. NIOSH takes the opposite position in its recommended standard, which is not an OSHA requirement."
   - q: "Is the baseline audiogram ever replaced?"
     a: "It can be. Under paragraph (g)(9), an annual audiogram may be substituted for the baseline when, in the judgment of the audiologist, otolaryngologist or physician who is evaluating the audiogram, the standard threshold shift is persistent or the annual audiogram indicates significant improvement over the baseline."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 02b152ffd048e7d7de1f68e0bc130a07b2a2e446d9ab7b11efbb6be9c9152d76
 ---
 
 Appendix I of 29 CFR 1910.95 defines the baseline audiogram as the audiogram against which future audiograms are compared. Every [standard threshold shift](/guide/standard-threshold-shift/) is measured from it, so the date and the conditions of this one test matter to every comparison that comes after. Paragraph (g)(5) has four short rules about it.

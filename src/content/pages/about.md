@@ -5,7 +5,9 @@ h1: "About HCP Expert"
 lede: "HCP Expert is software for hearing conservation programs under 29 CFR 1910.95. It is a product of HLCS Systems LLC, a United States company."
 layout: prose
 schemaType: AboutPage
-status: draft
+status: approved
+reviewed: 2026-11-29
+approvedHash: a7e73bbbb965fa3675eb18c03f0100d81526919b709c552917e2d0e65aeee186
 ---
 
 ## Who makes it

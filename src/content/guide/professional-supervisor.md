@@ -36,6 +36,9 @@ faq:
     a: "The text of 29 CFR 1910.95 does not say so. Paragraph (g)(7)(iii) asks the audiologist, otolaryngologist or physician to review problem audiograms, and paragraph (m)(2)(ii) lists what the audiometric test record includes: among the items is the examiner's name, and no signature is listed."
   - q: "Can a technician decide that there is a standard threshold shift?"
     a: "Paragraph (g)(7)(i) says the comparison of the annual audiogram with the baseline, to determine whether the audiogram is valid and whether a standard threshold shift has occurred, may be done by a technician. The review of problem audiograms, the revision of the baseline and the determination about work are given to the professionals named in (g)(7)(iii), (g)(9) and (g)(8)(ii)."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 65a12f3f810506bb4b1a10ef213f8ff6edd15b652676dd3f3d7a373297f00a15
 ---
 
 Every hearing conservation program has someone who answers for the audiograms. In practice that person is usually called the professional supervisor. The words are not in the standard: 29 CFR 1910.95 names three professionals, the audiologist, the otolaryngologist and the physician, and attaches specific decisions to them. This page lists those decisions in the words of the standard. It explains the rule and is not legal advice.

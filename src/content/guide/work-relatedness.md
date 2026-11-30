@@ -58,6 +58,9 @@ faq:
     a: "The exception for a physician's determination is written in paragraph (g)(8)(ii) of 1910.95, which lists the steps about hearing protectors and referral. Paragraph (g)(8)(i), which sets the written notice within 21 days, has no such clause."
   - q: "Is a hearing loss not work-related because the employee wore hearing protectors?"
     a: "Not for that reason alone. OSHA's letter of April 29, 2016 says the use of hearing protection may be considered, and that it should not be the sole criterion nor should the determination be reduced to an equation."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 4c51c5cd4752d5a4052439d6b0191d034f845799f48a26d311712414077199d7
 ---
 
 A [standard threshold shift](/guide/standard-threshold-shift/) is arithmetic. Whether the shift has anything to do with work is a judgment, and OSHA asks for that judgment in two different rules, for two different purposes. The two rules do not name the same professionals.

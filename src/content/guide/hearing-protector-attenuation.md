@@ -46,6 +46,9 @@ faq:
     a: "The 50 percent reduction is not in 29 CFR 1910.95. OSHA's letter of interpretation of December 16, 2021 says the agency applies that safety factor when considering whether an employer should implement engineering controls, and that it is not used when evaluating the adequacy of hearing protectors under the hearing conservation program."
   - q: "Does a good hearing protector take an employee out of the hearing conservation program?"
     a: "No. Paragraph (c)(1) of 1910.95 says that, for purposes of the hearing conservation program, employee noise exposures are computed without regard to any attenuation provided by the use of personal protective equipment."
+status: approved
+reviewed: 2026-11-29
+approvedHash: cfc2bde5b361e61dd0c742898fbeea07a8e7adc4c51164f49131f8d862bbde69
 ---
 
 A hearing protector is chosen for a place. The same earplug that is enough at one machine is not enough at another, and 29 CFR 1910.95 asks the employer to check the protector against the noise where it will be worn. The check is an estimate made on paper, from the rating printed on the package and the measured exposure, and Appendix B of the standard says how to make it.

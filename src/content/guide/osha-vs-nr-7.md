@@ -48,6 +48,9 @@ faq:
     a: "Annex II of NR-7 has no age correction of the audiogram. Age appears in item 8 as one of the factors the occupational physician weighs when deciding fitness for work, which is a different thing."
   - q: "Is there a Brazilian equivalent of the OSHA 300 Log in NR-7?"
     a: "Not in this standard. Item 9 of Annex II asks the occupational physician responsible for the program to include the case in the analytical report of the medical control program and to make copies of the audiograms available to the employees."
+status: approved
+reviewed: 2026-11-29
+approvedHash: a92506f9037a366502ee7dc8aae584f8366c62b09d7f5eee59ff5ece732e7bb8
 ---
 
 A company with plants in the United States and in Brazil runs two hearing conservation programs under two texts. In the United States the text is 29 CFR 1910.95, with 29 CFR 1904.10 for the injury and illness log. In Brazil it is Annex II of Regulatory Standard NR-7, the occupational medical control program, with exposure limits that come from NR-15 and NR-9. The two share a logic, a first audiogram and a comparison every year, and differ in almost every number. Quotations from the Brazilian standard are in Portuguese, each followed by our translation.

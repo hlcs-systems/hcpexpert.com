@@ -6,7 +6,9 @@ lede: "You test at the employer's site, for many employers, with your own audiom
 layout: prose
 crumbs: []
 schemaType: WebPage
-status: draft
+status: approved
+reviewed: 2026-11-29
+approvedHash: 4edf1491f22b54fa98cb3b847f368556aa9fb4584732e8546ec6014d2563ef27
 ---
 
 A mobile provider does the same audiometric testing a clinic does, with two differences that matter for the record: the equipment travels, and the calendar is made of visits. This page covers what HCP Expert does for each.

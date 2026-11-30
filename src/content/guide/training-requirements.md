@@ -41,6 +41,9 @@ faq:
     a: "Paragraph (k) does not name a format. It says who is trained, how often, and what each employee is informed of. The paragraph states the result, that each employee is informed of the three topics, and not the means."
   - q: "When is the first training due?"
     a: "The standard gives no deadline for the first training. Paragraph (k)(2) says that the training program is repeated annually for each employee included in the hearing conservation program."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 04626c0264b8c3db60e6f4d9a9812e7566b35e450952bb2ea81c747037e3915f
 ---
 
 Training is the shortest element of the hearing conservation program in the text of 29 CFR 1910.95: three sub-paragraphs in (k) and three in (l). Because the text is short, it is often quoted with requirements it does not contain. This page separates the two.

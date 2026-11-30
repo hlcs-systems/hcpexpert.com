@@ -34,6 +34,9 @@ faq:
     a: "Not by itself. The definition in 1910.95(g)(10)(i) is an average of 10 dB or more across 2000, 3000 and 4000 Hz. A 25 dB change at 4000 Hz with no change at 2000 and 3000 Hz averages 8.3 dB, which is not a standard threshold shift, although the reviewing professional may still want to look at it."
   - q: "Is every standard threshold shift recorded on the OSHA 300 Log?"
     a: "No. Under 29 CFR 1904.10(a) the case is recorded when the shift is work-related and the total hearing level in the same ear is 25 dB or more above audiometric zero, averaged at 2000, 3000 and 4000 Hz."
+status: approved
+reviewed: 2026-11-29
+approvedHash: eea1055db194586738fbb294623428d0d26a6bb76d9844e6eee875f6c9447869
 ---
 
 Every annual audiogram in a hearing conservation program is compared with the employee's baseline audiogram, and the question the comparison answers is whether a standard threshold shift, or STS, has occurred. The definition is one sentence long.

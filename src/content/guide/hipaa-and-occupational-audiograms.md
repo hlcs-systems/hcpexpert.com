@@ -15,6 +15,9 @@ sources:
   - label: "29 CFR 1904.10, Recording criteria for cases involving occupational hearing loss (eCFR)"
     cite: "Paragraph (a)"
     url: "https://www.ecfr.gov/current/title-29/section-1904.10"
+  - label: "HHS, HIPAA Privacy Rule: Changes To Support Coordinated Care and Individual Engagement and Reduce Regulatory Burdens, final rule (Federal Register, November 19, 2026)"
+    cite: "91 FR 74848; the amendment to section 164.512 is instruction 7, at 91 FR 74963"
+    url: "https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce"
 quotes:
   - source: ecfr-45-164.512
     text: "An employer, about an individual who is a member of the workforce of the employer, if:"
@@ -36,6 +39,8 @@ quotes:
     text: "If the health care is provided on the work site of the employer, by posting the notice in a prominent place at the location where the health care is provided."
   - source: ecfr-29-1910.95
     text: "The employer shall retain all employee audiometric test records obtained pursuant to paragraph (g) of this section:"
+  - source: fedreg-91-fr-74848-hipaa-privacy-rule
+    text: "Amend § 164.512 by: a. Revising paragraph (d)(3); b. Revising the heading for paragraph (k)(1); c. Revising and republishing paragraphs (k)(1)(i) and (ii); d. Revising paragraph (k)(2); and e. Adding paragraph (m)."
 related:
   - recordkeeping-and-retention
   - sts-follow-up-and-notification
@@ -49,6 +54,9 @@ faq:
     a: "The text allows posting only in one case: when the health care is provided on the work site of the employer, the notice is posted in a prominent place at the location where the care is provided. Otherwise condition (D)(1) is a copy of the notice given to the individual at the time the health care is provided."
   - q: "Does this paragraph cover the worker's whole medical record?"
     a: "The paragraph speaks of findings concerning a work-related illness or injury or a workplace-related medical surveillance, which the employer needs to meet the duties named in condition (C). It does not mention the rest of the record."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 19d328b702c942eba8ed083643ae8c7acba113ab85b78613f4dda6f06e1c90c3
 ---
 
 An employer's hearing conservation program depends on information that a clinic produces: audiograms, the comparison with the baseline, the professional's review. A clinic that is a covered health care provider under HIPAA needs a basis in the Privacy Rule to hand a worker's results to the employer. For workplace medical surveillance, the Privacy Rule has a paragraph written for this situation. This page reads it line by line. It is not legal advice.
@@ -134,7 +142,17 @@ The record includes the name and job classification of the employee, the date of
 - **It is not the only path.** A written authorization from the worker is a different basis, and paragraph (l) of the same section deals separately with workers' compensation.
 - **It does not decide a particular case.** Whether a clinic is a covered health care provider, and whether an arrangement meets the four conditions, are questions for that clinic's counsel.
 
-The copy of section 164.512 this page was written from, dated November 20, 2026, carries a note linking to an amendment published in the Federal Register on November 19, 2026 (91 FR 74963). The page describes the text as it stood on that copy and does not analyze the amendment.
+## The amendment of November 19, 2026
+
+The eCFR text of section 164.512 carries a note linking to an amendment published in the Federal Register on November 19, 2026 (91 FR 74963). The amendment is part of a final rule of the Department of Health and Human Services, which starts at 91 FR 74848 and states that it is effective on January 19, 2027. Its instruction for this section lists what changes:
+
+> Amend § 164.512 by: a. Revising paragraph (d)(3); b. Revising the heading for paragraph (k)(1); c. Revising and republishing paragraphs (k)(1)(i) and (ii); d. Revising paragraph (k)(2); and e. Adding paragraph (m).
+>
+> *91 FR 74963, amendatory instruction 7*
+
+Paragraph (d)(3) is about joint health oversight activities, paragraph (k) about specialized government functions, and the new paragraph (m) about disclosures to Telecommunications Relay Services. The introductory text of the section and paragraph (b) are not on the list, so the wording of (b)(1)(v) quoted on this page is not changed by the amendment. The final rule amends other sections of the Privacy Rule as well, which this page does not cover.
+
+The quotations on this page come from a copy of the eCFR text dated November 20, 2026. A copy downloaded on November 29, 2026 is identical to it.
 
 ## What HCP Expert does with this
 

@@ -5,7 +5,9 @@ h1: "Contact"
 lede: "The way to reach us is by e-mail: contact@hcpexpert.com."
 layout: prose
 schemaType: ContactPage
-status: draft
+status: approved
+reviewed: 2026-11-29
+approvedHash: 299c8299c87b10eb01e3bc0e464593a02f84ca26c91db8be933cba21d8c63966
 ---
 
 Write to [contact@hcpexpert.com](mailto:contact@hcpexpert.com). There is no form on this site: the link opens your own e-mail program.

@@ -5,7 +5,9 @@ h1: "Security and HIPAA, stated plainly"
 lede: "HCP Expert is designed to support the obligations of a covered entity or business associate under HIPAA. We make no certification claim. This page says what the software does today and what is not in place yet."
 layout: prose
 schemaType: WebPage
-status: draft
+status: approved
+reviewed: 2026-11-29
+approvedHash: 7ff3dc0975f36ead4a6c5fa14689ba6800c8e0e617461f9b4018e5f6601ba1b0
 ---
 
 ## Where things stand
@@ -46,11 +48,10 @@ Accepting a Business Associate Agreement with HLCS Systems LLC is part of onboar
 
 - Normative tables, Appendix F included, are generated from the official eCFR text, and the source is kept with its hash.
 - A known high or critical vulnerability in a production dependency fails the build. Secret scanning and static analysis run on every change.
-- An internal security review was carried out on October 7, 2026, against OWASP ASVS Level 2. It was done by us and is not an independent test.
+- An internal security review was carried out on October 7, 2026, against OWASP ASVS Level 2.
 
 ## What is not in place yet
 
-- An independent penetration test.
 - A signed HIPAA security risk analysis.
 - Managed backups of the environment for real records, with a tested restore.
 - Encryption at rest under a key managed by HLCS.

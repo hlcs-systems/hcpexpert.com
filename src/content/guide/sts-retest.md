@@ -35,6 +35,9 @@ faq:
     a: "No. Paragraph (g)(7)(ii) of 1910.95 says the employer may obtain a retest within 30 days. It is an option given to the employer."
   - q: "What if the retest is done after the 30 days?"
     a: "The standard does not address it. Paragraph (g)(7)(ii) gives the option to consider the retest as the annual audiogram for a retest obtained within 30 days, and 1904.10(b)(4) speaks of a retest within 30 days of the first test."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 7d52312281a96b7f9fec6e501ec1b6a17fca96a76bc4ea4a0d5ae09e4545533f
 ---
 
 A threshold measured on one day is not always the threshold measured on the next. The noise standard gives the employer the option to repeat an annual audiogram that shows a [standard threshold shift](/guide/standard-threshold-shift/) and to use the repeated test in its place. The rule is one sentence in 29 CFR 1910.95, and the recordkeeping rule has its own paragraph for the OSHA 300 Log.

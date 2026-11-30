@@ -40,6 +40,9 @@ faq:
     a: "No. OSHA's bulletin of February 17, 2026 says fit testing is not required under the Occupational Noise Exposure standards, 29 CFR 1910.95 and 29 CFR 1926.52. It describes fit testing as a best practice and a training tool, and it notes that State Plan requirements may vary from the federal standards."
   - q: "Can a personal attenuation rating replace the NRR?"
     a: "Not for choosing the protectors the employer makes available. The bulletin says the personal attenuation rating cannot be substituted for the NRR for that purpose, and that employers must still use one of the methods of Appendix B of 29 CFR 1910.95. After the worker selects a protector from those options, fit testing can help verify the attenuation that worker obtains."
+status: approved
+reviewed: 2026-11-29
+approvedHash: 1f4090dd75f13abd76be0595c0803472f205bae5803ac581b7c7b5ec3619eb26
 ---
 
 The rating on a hearing protector package comes from a laboratory. Fit testing measures something else: how much attenuation one worker obtains from one protector, as that worker wears it. On February 17, 2026, OSHA published a Safety and Health Information Bulletin on the subject, SHIB 02-17-2026. This page summarizes what the bulletin says and what it does not change.
