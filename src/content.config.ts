@@ -1,6 +1,10 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { site } from './site.config';
+import rules from './site.rules.json';
+
+/** Only the "word that brings the search" rules can be lifted for a whole page; a forbidden word never can. */
+const PAGE_EXEMPTIONS = new Set((rules.onlyInOpening ?? []).map((f: { key: string }) => f.key));
 
 /** `approved` is the physician's review: only approved pages are built for production. */
 const review = {
@@ -31,8 +35,14 @@ const guide = defineCollection({
     related: z.array(z.string()).default([]),
     /** Question and answer pairs, when the subject has real questions; they become FAQ data. */
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
-    /** Rules of the check this page is exempt from in its body, when the word IS the subject of the page. */
-    allow: z.array(z.string()).default([]),
+    /**
+     * The single opening-only rule this page is exempt from in its body, when the word IS the subject of the
+     * page. Never a forbidden word: those keep their per-sentence exemption, and the check refuses the rest.
+     */
+    allow: z
+      .array(z.string().refine((key) => PAGE_EXEMPTIONS.has(key), 'only an opening-only rule can be lifted for a page'))
+      .max(1)
+      .default([]),
   }),
 });
 

@@ -31,7 +31,7 @@ const schema = [
     <Crumbs items={trail} />
     <h1>{d.h1}</h1>
     <p class="lede answer">{d.summary}</p>
-    <div class="prose" data-allow={d.allow.length ? d.allow.join(' ') : undefined}>
+    <div class="prose" data-allow={d.allow[0]}>
       <slot />
       {d.faq.length > 0 && (
         <section class="faq">

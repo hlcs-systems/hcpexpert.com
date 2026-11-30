@@ -116,6 +116,10 @@ for (const [url, root] of pages) {
   const text = body.text.replace(/\s+/g, ' ');
   const head = `${title} ${description}`;
   if (rules.longDash && /—| – /.test(text + head)) fail(url, 'long dash in the text');
+  // A page can lift an opening-only rule for its whole text (the word is its subject). A forbidden word is
+  // lifted one sentence at a time, never by the page.
+  const pageWide = root.querySelector('.prose[data-allow]')?.getAttribute('data-allow');
+  if (pageWide && !rules.onlyInOpening.some((f) => f.key === pageWide)) fail(url, `page-wide exemption from a rule that cannot be lifted for a page: ${pageWide}`);
   for (const f of rules.forbidden) {
     const scoped = parse(body.toString());
     for (const n of scoped.querySelectorAll(`[data-allow="${f.key}"]`)) n.remove();
