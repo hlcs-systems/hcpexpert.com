@@ -118,8 +118,20 @@ for (const [url, root] of pages) {
   if (rules.longDash && /—| – /.test(text + head)) fail(url, 'long dash in the text');
   // A page can lift an opening-only rule for its whole text (the word is its subject). A forbidden word is
   // lifted one sentence at a time, never by the page.
-  const pageWide = root.querySelector('.prose[data-allow]')?.getAttribute('data-allow');
-  if (pageWide && !rules.onlyInOpening.some((f) => f.key === pageWide)) fail(url, `page-wide exemption from a rule that cannot be lifted for a page: ${pageWide}`);
+  // Every exemption on the page is read with the selector the rules below use, so nothing is lifted
+  // that was not checked here: the page-wide one sits on the text wrapper of the layout and names an
+  // opening-only rule; any other is one short inline phrase, never a block or a container of blocks.
+  const INLINE = new Set(['SPAN', 'EM', 'STRONG', 'Q', 'CITE']);
+  const known = new Set([...rules.forbidden, ...rules.onlyInOpening].map((f) => f.key));
+  for (const n of body.querySelectorAll('[data-allow]')) {
+    const key = n.getAttribute('data-allow');
+    if (!known.has(key)) fail(url, `exemption from a rule that does not exist: ${key}`);
+    else if (n.classList.contains('prose')) {
+      if (!rules.onlyInOpening.some((f) => f.key === key)) fail(url, `page-wide exemption from a rule that cannot be lifted for a page: ${key}`);
+    } else if (!INLINE.has(n.tagName) || n.querySelector('p, li, div, table, blockquote, h1, h2, h3, h4') || n.text.length > 240) {
+      fail(url, `exemption (${key}) wider than one short inline phrase`);
+    }
+  }
   for (const f of rules.forbidden) {
     const scoped = parse(body.toString());
     for (const n of scoped.querySelectorAll(`[data-allow="${f.key}"]`)) n.remove();
