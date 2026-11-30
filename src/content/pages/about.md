@@ -12,6 +12,10 @@ status: draft
 
 HLCS Systems LLC was founded by [Hugo Leite, MD](/about/hugo-leite/), an otolaryngologist licensed in Brazil. The company makes the software and publishes this website.
 
+Hugo Leite trained at the Federal University of the State of Rio de Janeiro (UNIRIO): medical school from 2002 to 2007, a residency in otorhinolaryngology from 2008 to 2011 and a master's degree in neurology from 2010 to 2013. He also holds a postgraduate specialization in occupational medicine. He was a faculty member at UNIRIO's School of Medicine and Surgery, where he taught otorhinolaryngology. His Brazilian registrations are CRM-RJ 52-83883-7 and RQE 18042. He is not licensed in the United States.
+
+He is the co-author of *Audição & Trabalho: aspectos clínicos, ocupacionais e médico-periciais*, a book in Portuguese on hearing and work published by Thieme Revinter (ISBN 978-65-5572-446-2). His co-author is his father, Jorge Leite, MD, a Full Professor of Otorhinolaryngology at UNIRIO. As a technical consultant to Brazil's National Confederation of Commerce, Jorge Leite took part in the tripartite technical groups involved in drafting the guidelines that led to the 1998 ordinance that introduced into Brazil's NR-7 standard the minimum parameters for evaluating and following the hearing of workers exposed to high sound pressure levels. The details are on [Hugo Leite's page](/about/hugo-leite/).
+
 ## How the product treats a rule
 
 - **The rule comes from the official text.** Normative tables, such as the age correction of Appendix F, are generated from the eCFR text of 29 CFR 1910.95, not typed in by hand.
