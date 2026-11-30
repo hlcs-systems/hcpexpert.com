@@ -16,8 +16,8 @@ const live = all.filter((r) => !r.draft);
     <h1>{site.strings.reviewTitle}</h1>
     <p class="lede">Só na prévia. {drafts.length} em rascunho, {live.length} aprovadas.</p>
     <h2>Em rascunho, à espera da revisão</h2>
-    <ol>{drafts.map((r) => <li><a href={r.href}>{r.href}</a></li>)}</ol>
+    <ol class="guide-list">{drafts.map((r) => <li><a href={r.href}>{r.href}</a></li>)}</ol>
     <h2>Aprovadas (vão ao ar)</h2>
-    <ol>{live.map((r) => <li><a href={r.href}>{r.href}</a> <span class="cite">{r.lastmod}</span></li>)}</ol>
+    <ol class="guide-list">{live.map((r) => <li><a href={r.href}>{r.href}</a> <span class="cite">{r.lastmod}</span></li>)}</ol>
   </div>
 </Base>

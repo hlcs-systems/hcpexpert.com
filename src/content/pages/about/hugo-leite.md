@@ -9,8 +9,8 @@ crumbs:
     href: "/about/"
 schemaType: ProfilePage
 status: approved
-reviewed: 2026-11-29
-approvedHash: a4ca446dbf69d0d3d881aba077cb0120f3cad349eaf3b2f353a891e522134fa6
+reviewed: 2026-11-30
+approvedHash: 7f2d768584910ef585d75ecde90c06eebdde118b74eb9a8f89cec4e29d60e272
 ---
 
 Hugo Leite (in full, Hugo Fraga Barbosa Leite) is a physician and otolaryngologist. He founded HLCS Systems LLC, the company that makes HCP Expert, and he reviews the content of this site before it is published.
@@ -24,7 +24,7 @@ Hugo Leite (in full, Hugo Fraga Barbosa Leite) is a physician and otolaryngologi
 
 ## Teaching
 
-He was a faculty member at UNIRIO's School of Medicine and Surgery, where he taught otorhinolaryngology after passing a public competitive examination for the position. He later left the faculty to take on other professional challenges and to dedicate himself to his private medical practice.
+He was a faculty member at UNIRIO's School of Medicine and Surgery from 2012 to 2021, where he taught otorhinolaryngology after passing a public competitive examination for the position. He later left the faculty to take on other professional challenges and to dedicate himself to his private medical practice.
 
 ## License
 
