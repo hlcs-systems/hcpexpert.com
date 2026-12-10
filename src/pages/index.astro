@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../site.config';
-import { abs, ORG_ID } from '../lib/schema';
+import { abs, faqNode, ORG_ID } from '../lib/schema';
 
 // The home page as it was published on 2026-11-22, inside the shared mould.
 const software = {
@@ -25,13 +25,29 @@ const software = {
     'Similar exposure groups with representative noise measurements',
     'Hearing protector issue, training and exam records with due dates',
     'Immutable test reports with SHA-256 hash and QR verification',
+    'Questionnaires built by the clinic, answered on screen or by a single-use link, with declared scores and FHIR R4 export',
   ],
   audience: {
     '@type': 'BusinessAudience',
-    audienceType: 'Occupational health clinics, mobile audiometric testing providers, employers and industrial hygienists',
+    audienceType: 'Occupational health clinics and mobile audiometric testing providers; industrial hygiene teams and employers with an in-house program',
   },
   publisher: { '@id': ORG_ID },
 };
+
+// The "Common questions" section and its structured data are written from this one list.
+const questions = [
+  {
+    q: 'Who reviews problem audiograms?',
+    a: "HCP Expert flags the audiograms and the cases that need a decision: a standard threshold shift, a critical finding on the technical quality of the test, a suggested baseline revision. The review is done by the audiologist, otolaryngologist or physician who supervises the program, either the client's own or one the client contracts. HCP Expert does not provide that professional. The software records who reviewed, what was decided and why.",
+    link: { href: '/guide/professional-supervisor/', text: 'what the standard asks of the professional supervisor' },
+  },
+  {
+    q: 'Does HCP Expert decide what goes on the OSHA 300 Log?',
+    a: "No. It calculates the shift and the hearing level and, when both criteria of 1904.10 are met in the same ear, opens the OSHA 300 item with the rule quoted. Whether the hearing loss is work-related is the professional's determination, recorded with the reason, and the entry on the Log is made by the employer.",
+    link: { href: '/guide/osha-300-hearing-loss/', text: 'when hearing loss is recordable' },
+  },
+];
+const faq = faqNode(questions);
 ---
 
 <Base
@@ -39,24 +55,25 @@ const software = {
   description="Software for OSHA hearing conservation programs under 29 CFR 1910.95: audiometric testing, baselines, STS, due lists and OSHA 300 recordkeeping in one record."
   ogDescription="Audiometric testing, baselines, standard threshold shift, exposure groups, due lists, employee notification and the OSHA 300 decision, kept in one record with the rule next to every result."
   source="home"
-  schema={[software]}
+  schema={[software, faq]}
 >
       <section class="hero" aria-labelledby="hero-title">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <h1 id="hero-title">Hearing conservation program software that shows its work.</h1>
+            <h1 id="hero-title">Know why every STS and OSHA 300 decision was made, and who made it.</h1>
             <p class="lede">
-              HCP Expert keeps the whole OSHA hearing conservation program in one record:
-              audiometric testing, baselines, standard threshold shift, employee notification and
-              the OSHA 300 decision. Every result sits next to the sentence of 29 CFR 1910.95 that
-              it answers.
+              Hearing conservation program software that shows its work. Every result is tied to
+              the exact rule of 29 CFR 1910.95 or 29 CFR 1904.10 behind it. HCP Expert calculates
+              and flags; the professional and the employer decide, and the record keeps who
+              decided, when and why. Test records cannot be quietly changed, and anyone can verify
+              them.
             </p>
             <div class="hero-actions">
               <a class="button button-primary" href="https://trial.hcpexpert.com/trial?src=site-home">Start a free trial</a>
               <a class="button button-outline" href="#contact">Request a demo</a>
             </div>
             <p class="hero-note">
-              Seven days, free, with a complete sample program. No card and no contract: the trial
+              Free for 14 days, with a complete sample program. No card and no contract: the trial
               runs on fictional data only. Built for the United States; the rules are read from the
               official eCFR text of 29 CFR 1910.95 and 29 CFR 1904.10.
             </p>
@@ -85,30 +102,32 @@ const software = {
         <div class="container">
           <h2 id="what-title">What it does</h2>
           <p class="section-intro">
-            The audiometric testing program from the test room to the OSHA 300 log, recorded once
-            and evaluated against the standard.
+            The audiometric testing program from the test room to the OSHA 300 Log, recorded once,
+            evaluated against the standard, and ready for the questions that come later.
           </p>
 
           <article class="feature">
             <div class="feature-copy">
-              <h3>From the audiogram to the OSHA 300 decision</h3>
+              <h3>When an inspector or an attorney asks why, the answer is already in the record.</h3>
               <p>
-                Each test is recorded with the audiometer, its calibration and the test room. The
-                result compares it with the baseline of each ear, and what the standard requires
-                next becomes an item with a date.
+                Each result shows the calculation and the rule it answers, not only a verdict. Each
+                decision the standard leaves to a person is recorded with the name, the date and
+                the reason.
               </p>
               <ul class="points">
                 <li>
-                  Standard threshold shift per ear, with the optional age correction generated from
-                  the Appendix F tables. <span class="cite">1910.95(g)(10); Appendix F</span>
+                  The standard threshold shift of each ear, with the three changes, the average and
+                  the optional age correction from the Appendix F tables.
+                  <span class="cite">1910.95(g)(10); Appendix F</span>
                 </li>
                 <li>
-                  Baseline and revised baseline kept per ear; the professional decides each
-                  revision. <span class="cite">1910.95(g)(9)</span>
+                  A baseline revision is suggested, never applied: the audiologist, otolaryngologist
+                  or physician decides, with a written reason. <span class="cite">1910.95(g)(9)</span>
                 </li>
                 <li>
-                  Written notification to the employee and the recordability decision, each with
-                  the rule quoted. <span class="cite">1910.95(g)(8); 1904.10</span>
+                  The written notice to the employee and the OSHA 300 item come due with the rule
+                  quoted. Work-relatedness is the professional's determination, and the entry on the
+                  Log is the employer's. <span class="cite">1910.95(g)(8); 1904.10</span>
                 </li>
               </ul>
             </div>
@@ -164,15 +183,15 @@ const software = {
 
           <article class="feature feature-flip">
             <div class="feature-copy">
-              <h3>Who is due, and what is overdue</h3>
+              <h3>Overdue audiograms, notices and follow-ups stay open until someone resolves them.</h3>
               <p>
-                A due list for the program and a queue for the day. An overdue item raises an alert
-                that stays until someone resolves it, not until someone sees it.
+                The Worklist gathers what each program is waiting on, with the date each item is
+                due. An overdue item stays until someone resolves it, not until someone sees it.
               </p>
               <ul class="points">
                 <li>
-                  Baseline, annual and retest audiograms, with the date each one is due.
-                  <span class="cite">1910.95(g)(5), (g)(6), (g)(7)</span>
+                  Baseline and annual audiograms, and the last day a retest can be obtained after a
+                  shift. <span class="cite">1910.95(g)(5), (g)(6), (g)(7)</span>
                 </li>
                 <li>
                   Hearing protector replacement, training and exams required by the exposure group,
@@ -201,11 +220,11 @@ const software = {
 
           <article class="feature">
             <div class="feature-copy">
-              <h3>Exposure, from the group to the worker</h3>
+              <h3>Know who belongs in the program, and why.</h3>
               <p>
-                Similar exposure groups carry the representative noise measurement and the action
-                level as recorded data. Each worker's exposure timeline is read from the positions
-                held, so enrollment follows exposure.
+                Similar exposure groups carry the representative noise measurement and its result
+                against the action level. A worker falls into a group through the job held, so
+                enrollment follows exposure: the system proposes it, and a person confirms.
               </p>
               <ul class="points">
                 <li>
@@ -242,16 +261,16 @@ const software = {
 
           <article class="feature feature-flip">
             <div class="feature-copy">
-              <h3>A report anyone can verify</h3>
+              <h3>Reports that cannot be quietly changed, and that anyone can verify.</h3>
               <p>
-                Each test report is stored as an immutable document with a SHA-256 hash. The QR
-                code on the page opens a public check that confirms the document without showing
-                the test or the name of the worker.
+                A test record is issued once and never edited. The QR code on the page opens a
+                public check that confirms the document without showing the test or the name of
+                the worker.
               </p>
               <ul class="points">
                 <li>The check says whether a newer version exists, so an old paper is not mistaken for the current one.</li>
-                <li>Correcting a report creates a new version with the reason. The earlier one is kept.</li>
-                <li>The signature is applied to the hash of the document the professional opened.</li>
+                <li>Correcting a record creates a new version with the reason. The earlier one is kept.</li>
+                <li>The professional signs the document as it was opened, and the record names who performed the test and who reviewed it.</li>
               </ul>
             </div>
             <figure class="feature-figure">
@@ -302,38 +321,133 @@ const software = {
         </div>
       </section>
 
-      <section id="who-it-is-for" class="section section-tint" aria-labelledby="who-title">
+      <section id="questionnaires" class="section section-tint" aria-labelledby="questionnaires-title">
+        <div class="container">
+          <h2 id="questionnaires-title">Questionnaires your clinic builds</h2>
+          <p class="section-intro">
+            Health history, hearing protector use, noise exposure, or any form your program needs.
+            The clinic writes its own questionnaires, and the answers become part of the worker's
+            record.
+          </p>
+          <ul class="controls">
+            <li>
+              <h3>Versions you publish</h3>
+              <p>
+                A questionnaire is written and previewed before it is published. A new version
+                replaces the old one for new answers, and every answer keeps the version it was
+                given on.
+              </p>
+            </li>
+            <li>
+              <h3>On screen or by a link</h3>
+              <p>
+                The worker answers on screen at the clinic, or through a single-use link sent by
+                e-mail. Before submitting by link, the worker declares name and date of birth and
+                signs.
+              </p>
+            </li>
+            <li>
+              <h3>Scores by your own rule</h3>
+              <p>
+                Scores are calculated by the rule the clinic declares for the questionnaire, with
+                the bands it defines, the same way for every answer.
+              </p>
+            </li>
+            <li>
+              <h3>In the record and in reports</h3>
+              <p>
+                Answers appear in the worker's record. Reports count the answers, average each
+                score and show how many fall in each band. An answer exports as FHIR R4.
+              </p>
+            </li>
+            <li>
+              <h3>Health and industrial hygiene kept apart</h3>
+              <p>
+                Health questionnaires and industrial hygiene questionnaires are separate areas with
+                separate access. The industrial hygienist works with the hygiene ones and does not
+                read health answers.
+              </p>
+            </li>
+            <li>
+              <h3>Unanswered links on the Worklist</h3>
+              <p>
+                A link the worker has not answered shows up on the Worklist, and can be sent again,
+                one at a time or in a batch.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="who-it-is-for" class="section" aria-labelledby="who-title">
         <div class="container">
           <h2 id="who-title">Who it is for</h2>
+          <p class="section-intro">
+            Built first for the clinics and mobile providers that run audiometric testing and
+            build hearing conservation programs for employers.
+          </p>
           <ul class="audience">
             <li>
               <h3>Occupational health clinics</h3>
               <p>
                 You test for many employer clients. Each client has its own program, structure and
-                exposure groups, kept apart from the others.
+                exposure groups, kept apart from the others, and each person in the clinic sees the
+                part of the work that is theirs.
+                See <a href="/for/occupational-health-clinics/">HCP Expert for clinics</a>.
               </p>
             </li>
             <li>
               <h3>Mobile audiometric testing providers</h3>
               <p>
                 You test on site. The audiometer, its calibration and the test room go with every
-                record, and the queue of the day tells you who is next.
+                record, and the Worklist tells you who is due before you plan the visit.
+                See <a href="/for/mobile-testing-providers/">HCP Expert for mobile providers</a>.
+              </p>
+            </li>
+          </ul>
+          <h3 class="also-title">Also for</h3>
+          <ul class="audience">
+            <li>
+              <h3>Industrial hygiene teams</h3>
+              <p>
+                Keep each employer's hearing protector catalog and the record of what was issued
+                to each worker. Define similar exposure groups with their representative noise
+                measurements and what each group requires, and see an alert when a required item
+                is missing or overdue.
+                See <a href="/for/industrial-hygiene-teams/">HCP Expert for industrial hygiene teams</a>.
+              </p>
+            </li>
+            <li>
+              <h3>The professional who reviews the audiograms</h3>
+              <p>
+                The audiologist, otolaryngologist or physician who supervises the testing sees the
+                calculation behind each result, decides with a written reason and signs.
+                See <a href="/for/professional-supervisors/">HCP Expert for the reviewer</a>.
               </p>
             </li>
             <li>
               <h3>Employers with an in-house program</h3>
               <p>
-                You need the due list, the notification to the employee and the OSHA 300 decision
-                in one place, with the dates.
+                You need the due list, the notice to the employee and the OSHA 300 item in one
+                place, with the dates.
               </p>
             </li>
-            <li>
-              <h3>Industrial hygienists</h3>
-              <p>
-                You define the exposure groups and the representative measurements that decide
-                who is in the program.
-              </p>
-            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="faq" class="section section-tint" aria-labelledby="faq-title">
+        <div class="container">
+          <h2 id="faq-title">Common questions</h2>
+          <ul class="controls">
+            {questions.map((f) => (
+              <li>
+                <h3>{f.q}</h3>
+                <p>
+                  {f.a} See <a href={f.link.href}>{f.link.text}</a>.
+                </p>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
@@ -344,7 +458,7 @@ const software = {
           <p class="section-intro">
             HCP Expert is designed to support the obligations of a covered entity or business
             associate under HIPAA. We make no certification claim. What follows is what the
-            software does today.
+            software does today; the details are on the <a href="/security/">security page</a>.
           </p>
           <ul class="controls">
             <li>

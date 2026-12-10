@@ -61,7 +61,7 @@ export const site = {
   ] as NavItem[],
   /** Pages written as `.astro` files, with the date each one last changed (the sitemap reads it). */
   fixedRoutes: [
-    { href: '/', lastmod: '2026-11-29' },
+    { href: '/', lastmod: '2026-12-10' },
     { href: '/privacy/', lastmod: '2026-11-22' },
   ],
   /** Themes of the guide, in the order of the index page. */
@@ -94,7 +94,7 @@ export const site = {
     draft: 'DRAFT. Not reviewed and not published.',
     ctaTitle: 'See it with a complete sample program',
     ctaText:
-      'HCP Expert keeps the audiometric testing program in one record, with the rule next to every result. The free trial runs for seven days on fictional data.',
+      'HCP Expert keeps the audiometric testing program in one record, with the rule next to every result. The free trial runs for 14 days on fictional data.',
     ctaContactTitle: 'See it with your own program',
     ctaContactText:
       'Tell us how many employers, workers and testing sites you have. We will write back to arrange a demonstration with sample data.',

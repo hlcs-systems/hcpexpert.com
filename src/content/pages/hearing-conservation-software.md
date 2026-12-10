@@ -5,9 +5,7 @@ h1: "Hearing conservation software, in the order of the work"
 lede: "HCP Expert keeps an OSHA hearing conservation program in one record, from the exposure groups of each employer to the OSHA 300 decision. This page follows the work in the order it happens."
 layout: wide
 schemaType: WebPage
-status: approved
-reviewed: 2026-11-29
-approvedHash: 3056f8fd6f565d29e3c385a0f6ec580e0142685423c4d1e2370d02f02d6867ce
+status: draft
 ---
 
 <p class="section-intro">HCP Expert calculates, compares, flags and suggests, with the sentence of 29 CFR 1910.95 or 29 CFR 1904.10 next to each result. The professional who supervises the program decides.</p>
@@ -131,14 +129,28 @@ Each test record is stored as an immutable document with a SHA-256 hash. The QR 
 <article class="feature">
 <div class="feature-copy">
 
-## 7. Reports
+## 7. Questionnaires
 
-- Workers enrolled, tests overdue and notices pending, per client. Exams performed in the period. Hearing protectors delivered, by model.
-- Standard threshold shifts and recordable cases as a rate over the annual audiograms of the period, with the denominator in view. With fictitious numbers: "3 of 42 (7.1%)".
-- Every number opens the list behind it, and both export to .xlsx or CSV.
+The clinic builds its own questionnaires: health history, hearing protector use, noise exposure, or any form the program needs.
+
+- A questionnaire is previewed before it is published, and a new version replaces the old one for new answers. Every answer keeps the version it was given on.
+- The worker answers on screen at the clinic, or through a single-use link sent by e-mail. Before submitting by link, the worker declares name and date of birth and signs.
+- Scores are calculated by the rule the clinic declares, with the bands it defines.
+- Health questionnaires and industrial hygiene questionnaires are separate areas with separate access: the industrial hygienist does not read health answers.
+- A link not answered shows up on the Worklist and can be sent again.
 
 </div>
 <div class="feature-copy">
+
+## 8. Reports
+
+- Workers enrolled, tests overdue and notices pending, per client. Exams performed in the period. Hearing protectors delivered, by model.
+- Standard threshold shifts and recordable cases as a rate over the annual audiograms of the period, with the denominator in view. With fictitious numbers: "3 of 42 (7.1%)".
+- Questionnaire answers per questionnaire and version: how many, the average of each score and how many fall in each band. An answer exports as FHIR R4.
+- Every number opens the list behind it, and both export to .xlsx or CSV.
+
+</div>
+</article>
 
 ## Also in the record
 
@@ -146,9 +158,6 @@ Each test record is stored as an immutable document with a SHA-256 hash. The QR 
 - **Clinics with several units.** Records are readable across the company, added from any unit, and changed only by the unit that created them.
 - **Three languages.** English, Spanish and Portuguese.
 
-</div>
-</article>
-
 ## Who it is for
 
-HCP Expert is written for [occupational health clinics](/for/occupational-health-clinics/), for [mobile audiometric testing providers](/for/mobile-testing-providers/) and for [the professional who reviews the audiograms](/for/professional-supervisors/). How access, the audit trail and HIPAA are handled is on the [security page](/security/).
+HCP Expert is written first for [occupational health clinics](/for/occupational-health-clinics/) and [mobile audiometric testing providers](/for/mobile-testing-providers/), and also for [industrial hygiene teams](/for/industrial-hygiene-teams/) and for [the professional who reviews the audiograms](/for/professional-supervisors/). How access, the audit trail and HIPAA are handled is on the [security page](/security/).

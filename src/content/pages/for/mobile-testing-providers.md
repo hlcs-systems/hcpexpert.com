@@ -6,9 +6,7 @@ lede: "You test at the employer's site, for many employers, with your own audiom
 layout: prose
 crumbs: []
 schemaType: WebPage
-status: approved
-reviewed: 2026-11-29
-approvedHash: 4edf1491f22b54fa98cb3b847f368556aa9fb4584732e8546ec6014d2563ef27
+status: draft
 ---
 
 A mobile provider does the same audiometric testing a clinic does, with two differences that matter for the record: the equipment travels, and the calendar is made of visits. This page covers what HCP Expert does for each.
@@ -55,4 +53,4 @@ After a visit, what the results set in motion appears on the Worklist with its d
 
 - HCP Expert runs in a web browser and needs a connection. There is no offline mode today.
 - Thresholds are entered by a person, typed or clicked on the audiogram. HCP Expert does not read them from the audiometer today.
-- The free trial runs for seven days on fictional data only, with a complete sample program.
+- The free trial runs for 14 days on fictional data only, with a complete sample program.
