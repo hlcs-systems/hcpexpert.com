@@ -62,8 +62,8 @@ This repository is public: drafts are not pushed. Only approved pages reach `mai
   was made, and who made it."), with the old title as the first sentence of the lede; the features
   are written as what the buyer gets, and the hash, the audit trail and the second factor stay in
   the security section, which now links to `/security/`. New sections: questionnaires, "Who it is
-  for" split into the primary audience (clinics, mobile providers) and "Also for", and two common
-  questions (also as `FAQPage` data).
+  for" split into the primary audience (clinics, mobile providers) and "Also for", and one common
+  question (also as `FAQPage` data).
 - **The free trial is 14 days** on every page that names its length.
 - **New draft page** `/for/industrial-hygiene-teams/`. The software page gained the questionnaires;
   it and the two `/for/` pages whose trial sentence changed are drafts again. Until they are

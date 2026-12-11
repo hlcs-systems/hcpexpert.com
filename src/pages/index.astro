@@ -41,11 +41,6 @@ const questions = [
     a: "HCP Expert flags the audiograms and the cases that need a decision: a standard threshold shift, a critical finding on the technical quality of the test, a suggested baseline revision. The review is done by the audiologist, otolaryngologist or physician who supervises the program, either the client's own or one the client contracts. HCP Expert does not provide that professional. The software records who reviewed, what was decided and why.",
     link: { href: '/guide/professional-supervisor/', text: 'what the standard asks of the professional supervisor' },
   },
-  {
-    q: 'Does HCP Expert decide what goes on the OSHA 300 Log?',
-    a: "No. It calculates the shift and the hearing level and, when both criteria of 1904.10 are met in the same ear, opens the OSHA 300 item with the rule quoted. Whether the hearing loss is work-related is the professional's determination, recorded with the reason, and the entry on the Log is made by the employer.",
-    link: { href: '/guide/osha-300-hearing-loss/', text: 'when hearing loss is recordable' },
-  },
 ];
 const faq = faqNode(questions);
 ---
@@ -415,14 +410,6 @@ const faq = faqNode(questions);
                 measurements and what each group requires, and see an alert when a required item
                 is missing or overdue.
                 See <a href="/for/industrial-hygiene-teams/">HCP Expert for industrial hygiene teams</a>.
-              </p>
-            </li>
-            <li>
-              <h3>The professional who reviews the audiograms</h3>
-              <p>
-                The audiologist, otolaryngologist or physician who supervises the testing sees the
-                calculation behind each result, decides with a written reason and signs.
-                See <a href="/for/professional-supervisors/">HCP Expert for the reviewer</a>.
               </p>
             </li>
             <li>
