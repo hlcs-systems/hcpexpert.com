@@ -6,7 +6,9 @@ lede: "The industrial hygienist decides who is exposed, what each group requires
 layout: prose
 crumbs: []
 schemaType: WebPage
-status: draft
+status: approved
+reviewed: 2026-12-11
+approvedHash: 2ff776b5e3c141972117a7c4ca2ed06cba13226240025f2f8d635ff6fd27b6c1
 ---
 
 In a hearing conservation program, the exposure assessment decides who is in the program, and the hearing protectors and the training are what the program gives each worker. In HCP Expert these live in the record of each employer, where the clinic that tests the workers reads them too.

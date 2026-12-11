@@ -56,7 +56,7 @@ A page approved and edited afterwards fails `npm run check` until it is approved
 
 This repository is public: drafts are not pushed. Only approved pages reach `main`.
 
-## What changed on 2026-12-10: positioning (waiting for review)
+## What changed on 2026-12-10: positioning (approved by the owner on 2026-12-11)
 
 - **Home page**: the title says what the record answers ("Know why every STS and OSHA 300 decision
   was made, and who made it."), with the old title as the first sentence of the lede; the features
@@ -65,9 +65,9 @@ This repository is public: drafts are not pushed. Only approved pages reach `mai
   for" split into the primary audience (clinics, mobile providers) and "Also for", and one common
   question (also as `FAQPage` data).
 - **The free trial is 14 days** on every page that names its length.
-- **New draft page** `/for/industrial-hygiene-teams/`. The software page gained the questionnaires;
-  it and the two `/for/` pages whose trial sentence changed are drafts again. Until they are
-  approved, the production build leaves them out and `npm run check` refuses the links to them.
+- **New page** `/for/industrial-hygiene-teams/`. The software page gained the questionnaires; it
+  and the two `/for/` pages whose trial sentence changed went back to draft, and all four were
+  approved on 2026-12-11, after the trial started giving 14 days.
 
 ## What changed on 2026-11-29: the Astro mould
 
