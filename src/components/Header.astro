@@ -4,8 +4,10 @@ import { demoLink, liveNav, trialLink } from '../lib/pages';
 
 interface Props {
   source: string;
+  /** Title of the page, for the demo request. */
+  page?: string;
 }
-const { source } = Astro.props;
+const { source, page } = Astro.props;
 const nav = await liveNav(site.nav);
 const here = Astro.url.pathname;
 // On the home page an item that points to a section of it is written as the anchor alone.
@@ -31,7 +33,7 @@ const current = (href: string) => !href.includes('#') && href !== '/' && here.st
     {site.trialLive ? (
       <a class="button button-primary header-cta" href={trialLink(source)}>{site.strings.trial}</a>
     ) : (
-      <a class="button button-primary header-cta" href={demoLink()}>{site.strings.demo}</a>
+      <a class="button button-primary header-cta" href={demoLink(page)}>{site.strings.demo}</a>
     )}
   </div>
 </header>

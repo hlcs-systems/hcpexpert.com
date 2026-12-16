@@ -26,7 +26,7 @@ const schema = [
 ];
 ---
 
-<Base title={`${d.title} | ${site.brand}`} description={d.description} source={`guide-${entry.id}`} schema={schema} draft={d.status !== 'approved'} mainClass="page guide">
+<Base title={`${d.title} | ${site.brand}`} description={d.description} source={`guide-${entry.id}`} page={d.h1} schema={schema} draft={d.status !== 'approved'} mainClass="page guide">
   <article class="container">
     <Crumbs items={trail} />
     <h1>{d.h1}</h1>
@@ -49,5 +49,5 @@ const schema = [
     <Reviewed reviewed={d.reviewed} />
     <Related slugs={d.related} />
   </article>
-  <Cta source={`guide-${entry.id}`} />
+  <Cta source={`guide-${entry.id}`} page={d.h1} />
 </Base>
