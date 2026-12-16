@@ -101,6 +101,8 @@ export const site = {
     emailCta: 'Email contact@hcpexpert.com',
     whatsappCta: '',
     demoMessage: 'HCP Expert demo request',
+    /** The same request, with the page the visitor was reading; `{page}` is its title. */
+    demoMessageFrom: 'HCP Expert demo request (from the page "{page}")',
     faqTitle: 'Common questions',
     reviewTitle: 'Revisão das páginas',
     copyright: 'HCP Expert is a product of HLCS Systems LLC.',

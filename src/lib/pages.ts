@@ -61,8 +61,15 @@ export const trialLink = (source: string) => `${site.trialUrl}?src=site-${source
 
 export const formatDate = (d: Date) => new Intl.DateTimeFormat(site.lang, { ...site.dateFormat, timeZone: 'UTC' }).format(d);
 
+/**
+ * The text a demo request starts with. With the name of the page, the message itself says where the visitor came
+ * from: the site has no tracker, so this is how the team knows which page brought the contact.
+ */
+export const demoMessage = (page?: string) => (page ? site.strings.demoMessageFrom.replace('{page}', page) : site.strings.demoMessage);
+
 /** Where "request a demo" leads: WhatsApp when the site has a number, the e-mail program otherwise. */
-export function demoLink(): string {
-  if (site.whatsapp) return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.strings.demoMessage)}`;
-  return `mailto:${site.contactEmail}?subject=${encodeURIComponent(site.strings.demoMessage)}`;
+export function demoLink(page?: string): string {
+  const text = encodeURIComponent(demoMessage(page));
+  if (site.whatsapp) return `https://wa.me/${site.whatsapp}?text=${text}`;
+  return `mailto:${site.contactEmail}?subject=${text}`;
 }

@@ -12,13 +12,15 @@ interface Props {
   description: string;
   /** Name of this page in the trial link (`?src=site-<source>`). */
   source: string;
+  /** Title of this page as the visitor reads it, written into the demo request so the team knows where it came from. */
+  page?: string;
   schema?: unknown[];
   noindex?: boolean;
   draft?: boolean;
   mainClass?: string;
   ogDescription?: string;
 }
-const { title, description, source, schema = [], noindex = false, draft = false, mainClass, ogDescription } = Astro.props;
+const { title, description, source, page, schema = [], noindex = false, draft = false, mainClass, ogDescription } = Astro.props;
 const canonical = abs(Astro.url.pathname);
 const ld = graph(organizationNode(), websiteNode(), ...schema);
 const hidden = noindex || draft;
@@ -60,7 +62,7 @@ const hidden = noindex || draft;
   </head>
   <body>
     <a class="skip-link" href="#main">{site.strings.skip}</a>
-    <Header source={source} />
+    <Header source={source} page={page} />
     {draft && <DraftBanner />}
     <main id="main" class={mainClass}>
       <slot />

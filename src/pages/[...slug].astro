@@ -22,6 +22,7 @@ const source = d.source ?? entry.id.replaceAll('/', '-');
   title={`${d.title} | ${site.brand}`}
   description={d.description}
   source={source}
+  page={d.h1}
   draft={d.status !== 'approved'}
   mainClass={d.layout === 'wide' ? 'page page-wide' : 'page'}
   schema={[webPageNode({ href, title: d.h1, description: d.description, type: d.schemaType }), breadcrumbNode([{ name: site.strings.home, href: '/' }, ...trail])]}
@@ -34,5 +35,5 @@ const source = d.source ?? entry.id.replaceAll('/', '-');
       <Content />
     </div>
   </div>
-  <Cta source={source} kind={d.schemaType === 'ContactPage' ? 'contact' : 'trial'} />
+  <Cta source={source} page={d.h1} kind={d.schemaType === 'ContactPage' ? 'contact' : 'trial'} />
 </Base>
